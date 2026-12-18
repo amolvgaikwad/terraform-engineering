@@ -1,0 +1,222 @@
+[
+ {
+  "t": "-detailed-exitcode",
+  "d": "A plan flag that returns 0 for no changes, 1 for errors and 2 for changes, for use in automation."
+ },
+ {
+  "t": "AzAPI",
+  "d": "A Terraform provider that calls Azure Resource Manager REST APIs directly, giving access to new Azure features before AzureRM supports them."
+ },
+ {
+  "t": "Backend",
+  "d": "The component that decides where state is stored and how it is locked, for example s3, azurerm or gcs."
+ },
+ {
+  "t": "Blast radius",
+  "d": "How much infrastructure a single mistake or failed apply can affect. Smaller states reduce it."
+ },
+ {
+  "t": "Block",
+  "d": "An HCL container with a type, optional labels and a body, such as resource \"aws_vpc\" \"main\" { }."
+ },
+ {
+  "t": "Configuration drift",
+  "d": "Any difference between the intended configuration and what actually exists."
+ },
+ {
+  "t": "count",
+  "d": "A meta-argument that creates N instances addressed by number, for example aws_subnet.private[0]."
+ },
+ {
+  "t": "create_before_destroy",
+  "d": "A lifecycle setting that creates a replacement before destroying the old object (+/- in plans)."
+ },
+ {
+  "t": "Data source",
+  "d": "A data block that reads existing information without managing it."
+ },
+ {
+  "t": "Declarative",
+  "d": "Describing the desired end state and letting a tool work out the steps."
+ },
+ {
+  "t": "Dependency graph",
+  "d": "The directed acyclic graph Terraform builds from references and depends_on to order operations."
+ },
+ {
+  "t": "depends_on",
+  "d": "A meta-argument that adds an explicit dependency when no attribute reference exists."
+ },
+ {
+  "t": "Dynamic block",
+  "d": "Generates repeated nested blocks inside a resource from a collection."
+ },
+ {
+  "t": "Ephemeral value",
+  "d": "A value Terraform uses during a run but never writes to state or plan files."
+ },
+ {
+  "t": "for_each",
+  "d": "A meta-argument that creates one instance per map key or set element, addressed by key."
+ },
+ {
+  "t": "gRPC",
+  "d": "The remote procedure call framework used between Terraform Core and provider plugins."
+ },
+ {
+  "t": "HCL",
+  "d": "HashiCorp Configuration Language, the declarative language Terraform configurations are written in."
+ },
+ {
+  "t": "Idempotent",
+  "d": "Producing the same result no matter how many times it is run."
+ },
+ {
+  "t": "ignore_changes",
+  "d": "A lifecycle setting that makes Terraform ignore differences in listed attributes."
+ },
+ {
+  "t": "Imperative",
+  "d": "Describing the steps to perform, in order."
+ },
+ {
+  "t": "Import block",
+  "d": "Configuration that adopts an existing object into state through a normal, reviewable plan."
+ },
+ {
+  "t": "Infrastructure as Code",
+  "d": "Defining infrastructure in versioned, reviewable, machine-executable files."
+ },
+ {
+  "t": "Lineage",
+  "d": "A unique ID in a state file identifying its history; differing lineages mean different states."
+ },
+ {
+  "t": "Local value",
+  "d": "A named expression defined in a locals block, used only inside the configuration."
+ },
+ {
+  "t": "Lock file",
+  "d": "The .terraform.lock.hcl file recording exact provider versions and checksums."
+ },
+ {
+  "t": "Locking",
+  "d": "Preventing two runs from writing the same state at the same time."
+ },
+ {
+  "t": "Module",
+  "d": "A collection of Terraform files in one directory; every configuration is a root module and can call child modules."
+ },
+ {
+  "t": "moved block",
+  "d": "Tells Terraform an object's address changed, so it updates state instead of destroying and re-creating."
+ },
+ {
+  "t": "OpenTofu",
+  "d": "An open-source (MPL 2.0) fork of Terraform governed under the Linux Foundation."
+ },
+ {
+  "t": "Output",
+  "d": "A value a configuration exposes to its caller, the CLI or other configurations."
+ },
+ {
+  "t": "Partial configuration",
+  "d": "Supplying backend settings at init time with -backend-config, because backend blocks cannot use variables."
+ },
+ {
+  "t": "Plan",
+  "d": "Terraform's proposed set of create, update, replace and destroy actions."
+ },
+ {
+  "t": "Plugin protocol",
+  "d": "The versioned gRPC interface (v5, v6) between Terraform Core and providers."
+ },
+ {
+  "t": "prevent_destroy",
+  "d": "A lifecycle setting that fails any plan that would destroy the object, as long as the block remains in configuration."
+ },
+ {
+  "t": "Provider",
+  "d": "A plugin that implements resources and data sources for one platform's API."
+ },
+ {
+  "t": "Provisioner",
+  "d": "Runs scripts on a resource after create or before destroy. HashiCorp calls them a last resort."
+ },
+ {
+  "t": "Refresh",
+  "d": "Reading current real-world values through providers during plan or apply."
+ },
+ {
+  "t": "Refresh-only plan",
+  "d": "A plan that records outside changes into state without changing infrastructure."
+ },
+ {
+  "t": "removed block",
+  "d": "Tells Terraform to stop managing an object; with destroy = false it stays running."
+ },
+ {
+  "t": "replace_triggered_by",
+  "d": "A lifecycle setting that replaces a resource when a referenced resource or attribute changes."
+ },
+ {
+  "t": "Replacement",
+  "d": "Destroying and re-creating an object because a changed argument cannot be updated in place (-/+)."
+ },
+ {
+  "t": "Resource",
+  "d": "A block describing one infrastructure object that Terraform manages."
+ },
+ {
+  "t": "Resource address",
+  "d": "The unique name of an object in state, such as module.net.aws_subnet.private[\"a\"]."
+ },
+ {
+  "t": "Schema",
+  "d": "The provider-published description of every resource's arguments, types and behaviours."
+ },
+ {
+  "t": "sensitive",
+  "d": "A marker that hides a value in CLI output. It does not remove it from state or plan files."
+ },
+ {
+  "t": "Serial",
+  "d": "A counter in the state file that increases on every write."
+ },
+ {
+  "t": "Splat expression",
+  "d": "The [*] operator, which takes one attribute from every element of a list."
+ },
+ {
+  "t": "State",
+  "d": "Terraform's record mapping resource addresses to real objects, with their attributes and dependencies."
+ },
+ {
+  "t": "Tainted",
+  "d": "A resource whose creation did not complete cleanly (for example a failed provisioner); the next plan replaces it."
+ },
+ {
+  "t": "terraform console",
+  "d": "An interactive prompt that evaluates expressions against your configuration and state."
+ },
+ {
+  "t": "Terraform Core",
+  "d": "The terraform binary: parses configuration, manages state, builds the graph and runs plans."
+ },
+ {
+  "t": "terraform_data",
+  "d": "A built-in resource that stores values in state, useful for triggers and for learning without a cloud account."
+ },
+ {
+  "t": "Variable",
+  "d": "An input parameter of a configuration, declared with a variable block."
+ },
+ {
+  "t": "Workload identity federation",
+  "d": "Letting a workload (for example a CI job) exchange its own identity token for short-lived cloud credentials, with no stored secret."
+ },
+ {
+  "t": "Write-only argument",
+  "d": "A resource argument whose value is sent to the provider but never stored in state or plan files."
+ }
+]

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terraform Engineering Academy</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A source-verified Terraform curriculum, from Infrastructure as Code fundamentals to production state engineering, with knowledge checks, hands-on assignments and mastery tracking.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="boot.js"></script>
+</head>
+<body>
+<nav class="top" aria-label="Main">
+  <a class="brand" href="#dashboard">Terraform Engineering Academy</a>
+  <a class="l" data-v="dashboard" href="#dashboard">Dashboard</a>
+  <a class="l" data-v="curriculum" href="#curriculum">Curriculum</a>
+  <a class="l" data-v="placement" href="#placement">Placement</a>
+  <a class="l" data-v="glossary" href="#glossary">Glossary</a>
+  <a class="l" data-v="sources" href="#sources">Sources</a>
+  <form id="sForm" role="search"><label for="sBox" class="hide">Search lessons and glossary</label><input id="sBox" type="search" placeholder="Search lessons, glossary" autocomplete="off"></form>
+</nav>
+
+<p id="loadMsg" class="band mut">Loading the course…</p>
+
+<!-- DASHBOARD -->
+<main id="v-dashboard" class="hide">
+  <section class="hero band"><div class="wrap hgrid">
+    <div>
+      <h1>Learn to design, secure and operate Terraform in production</h1>
+      <p class="lead">Every lesson starts with the engineering problem, shows what happens inside Terraform, and is checked against official documentation. You move on by showing understanding, not by opening pages.</p>
+      <div class="next" id="nextBox"></div>
+      <p class="small" style="margin-top:12px;opacity:.9" id="sumLine"></p>
+      <p class="small" style="opacity:.8" id="store">Progress is saved in this browser only. Another browser or device starts fresh, and clearing site data erases it.</p>
+    </div>
+    <svg id="path" role="img" aria-label="Learning path of 16 stages, coloured by mastery level, with an orange ring showing your passed checks in each stage"></svg>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>Mastery by level</h2>
+    <p class="mut">A level is achieved when every lesson at that level has a passed knowledge check and an assignment scored at 70% or more.</p>
+    <div class="levels" id="lvls"></div>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap cols">
+    <div class="card"><h3>Bookmarks</h3><ul class="list" id="bms"></ul></div>
+    <div class="card"><h3>Recent assignment scores</h3><ul class="list" id="reviews"></ul></div>
+  </div></section>
+
+  <section class="band" style="background:var(--soft)"><div class="wrap">
+    <h2>Course completion overview</h2>
+    <p class="mut">Lessons are published only after they are written in full and reviewed against primary sources. Planned lessons are listed in the curriculum so you can see the whole path.</p>
+    <div class="scroll"><table class="stack md" id="cov" style="width:100%;border-collapse:collapse"></table></div>
+  </div></section>
+</main>
+
+<!-- CURRICULUM -->
+<main id="v-curriculum" class="hide">
+  <section class="band"><div class="wrap">
+    <h1 style="font-size:clamp(30px,4vw,42px)">Curriculum</h1>
+    <p class="mut" style="max-width:70ch">Sixteen stages in dependency order. Each lesson lists its prerequisites; a lesson opens when you pass their knowledge checks, place above their level, or test out with its own check.</p>
+    <div class="filters">
+      <label class="chk"><input type="checkbox" id="fPlanned"> Show planned lessons</label>
+      <label for="fLevel" class="hide">Filter by level</label>
+      <select id="fLevel" style="width:auto"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select>
+    </div>
+    <div id="stages"></div>
+    <h2 style="margin-top:36px">Lesson dependency map</h2>
+    <p class="mut">Arrows point from a prerequisite to the lesson that builds on it.</p>
+    <div id="depmap" class="md"></div>
+  </div></section>
+</main>
+
+<!-- LESSON -->
+<main id="v-lesson" class="hide">
+  <section class="band"><div class="wrap narrow">
+    <div class="small mut" id="lCrumb"></div>
+    <div class="lhead"><h1 id="lTitle" style="font-size:clamp(28px,4vw,42px);margin:6px 0 0"></h1><button type="button" class="ghost" id="lMark">Bookmark</button></div>
+    <div class="meta" id="lMeta"></div>
+    <div class="obj" id="lObj"></div>
+    <div id="lVer"></div>
+    <div id="lLock" class="lockbox hide"></div>
+    <article id="lBody" class="md"></article>
+    <div id="lSrc" class="box md"></div>
+    <div id="lQuiz" class="box"></div>
+    <div id="lTask" class="box"></div>
+    <div class="pager"><a class="btn ghost" id="prev" href="#"></a><a class="btn" id="next" href="#"></a></div>
+  </div></section>
+</main>
+
+<!-- PLACEMENT -->
+<main id="v-placement" class="hide">
+  <section class="band"><div class="wrap narrow">
+    <h1 style="font-size:clamp(30px,4vw,42px)">Placement check</h1>
+    <p>Twelve questions across the four levels. Answer honestly; “I don't know” is a valid answer. Your level is the first one where you miss a question. Answers are shown only after you submit.</p>
+    <form id="pForm"></form>
+    <div class="actions"><button type="button" id="pGo">Submit answers</button><button type="button" class="ghost" id="pReset">Start again</button></div>
+    <div id="pRes" class="box hide"></div>
+  </div></section>
+</main>
+
+<!-- GLOSSARY -->
+<main id="v-glossary" class="hide">
+  <section class="band"><div class="wrap narrow">
+    <h1 style="font-size:clamp(30px,4vw,42px)">Glossary</h1>
+    <label for="gFilter" class="hide">Filter terms</label>
+    <input id="gFilter" type="search" placeholder="Filter terms" style="max-width:420px">
+    <dl class="gl" id="gList"></dl>
+  </div></section>
+</main>
+
+<!-- SEARCH -->
+<main id="v-search" class="hide">
+  <section class="band"><div class="wrap narrow">
+    <h1 style="font-size:clamp(28px,4vw,38px)">Search results for “<span id="sQ"></span>”</h1>
+    <div id="sList"></div>
+  </div></section>
+</main>
+
+<!-- SOURCES -->
+<main id="v-sources" class="hide">
+  <section class="band"><div class="wrap">
+    <h1 style="font-size:clamp(30px,4vw,42px)">Source and verification registry</h1>
+    <p class="mut" style="max-width:75ch">Every published lesson, its primary sources, the versions it was checked against, and exactly how its code was verified. “Validated” means <code>terraform fmt -check</code> and <code>terraform validate</code> passed; “Executed” means it was planned and applied with a local or built-in provider. No cloud example was applied to a real account; each lesson says so.</p>
+    <p class="small" id="verLine"></p>
+    <div class="md"><div class="tw"><table class="stack" id="reg"></table></div></div>
+  </div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  Primary sources: <a href="https://developer.hashicorp.com/terraform/docs" target="_blank" rel="noopener">Terraform docs</a> · <a href="https://registry.terraform.io/" target="_blank" rel="noopener">Terraform Registry</a> · <a href="https://learn.microsoft.com/en-us/azure/developer/terraform/" target="_blank" rel="noopener">Microsoft Learn</a> · <a href="https://docs.aws.amazon.com/" target="_blank" rel="noopener">AWS documentation</a> · <a href="https://cloud.google.com/docs/terraform" target="_blank" rel="noopener">Google Cloud documentation</a>.<br>
+  <span class="small">An independent learning resource, not affiliated with or endorsed by HashiCorp. There are no accounts: your progress stays in this browser.</span>
+</div></footer>
+
+<script src="vendor/prism/prism-core.min.js"></script>
+<script src="vendor/prism/prism-hcl.min.js"></script>
+<script src="vendor/prism/prism-bash.min.js"></script>
+<script src="vendor/prism/prism-json.min.js"></script>
+<script src="vendor/prism/prism-yaml.min.js"></script>
+<script src="vendor/marked/marked.min.js"></script>
+<script src="vendor/dompurify/purify.min.js"></script>
+<script src="vendor/mermaid/mermaid.min.js"></script>
+<script src="content.js"></script>
+<script src="visuals.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

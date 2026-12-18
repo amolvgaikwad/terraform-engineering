@@ -1,0 +1,1741 @@
+{
+ "lessons": {
+  "s0-01": {
+   "q": [
+    {
+     "q": "How many /24 subnets fit inside 10.20.0.0/16?",
+     "o": [
+      "16",
+      "64",
+      "256",
+      "1024"
+     ],
+     "a": 2,
+     "why": "A /16 has 16 host-prefix bits to give away; a /24 uses 8 of them, so 2^8 = 256 subnets.",
+     "hint": "Count the bits between /16 and /24."
+    },
+    {
+     "q": "Terraform apply fails with HTTP 403 from the cloud API. What is the most likely cause?",
+     "o": [
+      "A Terraform syntax error",
+      "Missing permission on the identity Terraform uses",
+      "API throttling",
+      "A name already in use"
+     ],
+     "a": 1,
+     "why": "403 means the request was authenticated but not authorised: a permissions problem.",
+     "hint": "Review the HTTP status codes note."
+    },
+    {
+     "q": "Why does Git knowledge matter for Terraform?",
+     "o": [
+      "Terraform stores state in Git",
+      "Every infrastructure change should be a reviewed commit",
+      "Providers are downloaded from Git",
+      "HCL is a Git format"
+     ],
+     "a": 1,
+     "why": "The IaC workflow is built on pull requests and history.",
+     "hint": "See the Git row of the table."
+    },
+    {
+     "q": "Which is the top level of Google Cloud's resource hierarchy?",
+     "o": [
+      "Project",
+      "Folder",
+      "Organization",
+      "Billing account"
+     ],
+     "a": 2,
+     "why": "Organization \u2192 folders \u2192 projects.",
+     "hint": "See Best practices."
+    }
+   ],
+   "task": "Complete the self-assessment and write a study plan for your two weakest areas.",
+   "rubric": [
+    [
+     "Answers all four questions with reasoning",
+     3
+    ],
+    [
+     "Correctly identifies own gaps",
+     3
+    ],
+    [
+     "Study plan names specific official docs",
+     4
+    ]
+   ]
+  },
+  "s1-01": {
+   "q": [
+    {
+     "q": "What is configuration drift?",
+     "o": [
+      "Slow deployments",
+      "A difference between intended and actual infrastructure",
+      "A Terraform version mismatch",
+      "Moving resources between regions"
+     ],
+     "a": 1,
+     "why": "Drift is any gap between what you intended and what exists.",
+     "hint": "See the definition under the table."
+    },
+    {
+     "q": "A firewall rule was widened during an incident and never reverted. Which failure modes does this show?",
+     "o": [
+      "Duplication only",
+      "Drift and lack of auditability",
+      "Scaling only",
+      "None"
+     ],
+     "a": 1,
+     "why": "The real state no longer matches intent, and nobody recorded why.",
+     "hint": "Match the scenario to the table rows."
+    },
+    {
+     "q": "What is the main business value of IaC according to this lesson?",
+     "o": [
+      "Fewer engineers",
+      "Reducing the risk of change",
+      "Cheaper cloud bills",
+      "Faster laptops"
+     ],
+     "a": 1,
+     "why": "Lower-risk change lets teams change more often and more safely.",
+     "hint": "Re-read the last paragraph before Best practices."
+    },
+    {
+     "q": "Why do emergency console changes undermine IaC?",
+     "o": [
+      "They are slower",
+      "The code stops being the source of truth",
+      "Consoles are insecure",
+      "They break the provider"
+     ],
+     "a": 1,
+     "why": "Untracked changes create drift between code and reality.",
+     "hint": "See Failure scenarios."
+    }
+   ],
+   "task": "List three manual changes and map each to a failure mode, with the code-based alternative.",
+   "rubric": [
+    [
+     "Three realistic changes described",
+     3
+    ],
+    [
+     "Each correctly mapped to a failure mode",
+     3
+    ],
+    [
+     "Code-based alternative is concrete (review, plan, apply)",
+     4
+    ]
+   ]
+  },
+  "s1-02": {
+   "q": [
+    {
+     "q": "What does idempotent mean for an IaC run?",
+     "o": [
+      "It runs fast",
+      "Running it repeatedly produces the same result",
+      "It cannot fail",
+      "It uses no state"
+     ],
+     "a": 1,
+     "why": "Same input, same end state, however many times it runs.",
+     "hint": "See the declarative example."
+    },
+    {
+     "q": "Why does a declarative tool need a record of what it created?",
+     "o": [
+      "For billing",
+      "To plan deletes and detect what it owns",
+      "To speed up the CLI",
+      "For syntax checks"
+     ],
+     "a": 1,
+     "why": "Without a record it cannot know what to delete when code is removed.",
+     "hint": "See 'How a declarative tool decides'."
+    },
+    {
+     "q": "Which task fits imperative tooling best?",
+     "o": [
+      "A multi-account landing zone",
+      "A one-off read during an incident",
+      "A VPC with 40 subnets",
+      "A shared state backend"
+     ],
+     "a": 1,
+     "why": "Quick, one-off operations don't benefit from plans and state.",
+     "hint": "See 'When to use which'."
+    },
+    {
+     "q": "Is declarative automatically safe?",
+     "o": [
+      "Yes",
+      "No: it will faithfully delete what the code says should not exist",
+      "Only on AWS",
+      "Only with locking"
+     ],
+     "a": 1,
+     "why": "Declarative tools do exactly what the code says, including deletions.",
+     "hint": "See Failure scenarios."
+    }
+   ],
+   "task": "List every extra case the imperative script needs to be safe to re-run, and compare with the declarative version.",
+   "rubric": [
+    [
+     "At least four distinct cases (exists, update, delete, partial failure)",
+     5
+    ],
+    [
+     "Each case explained",
+     3
+    ],
+    [
+     "Correct comparison with declarative behaviour",
+     2
+    ]
+   ]
+  },
+  "s1-03": {
+   "q": [
+    {
+     "q": "Which design choice lets Terraform manage AWS, Azure and GitHub with one workflow?",
+     "o": [
+      "State",
+      "Provider plugins",
+      "HCL comments",
+      "Workspaces"
+     ],
+     "a": 1,
+     "why": "Core knows no platform; providers translate to each API.",
+     "hint": "See the design table."
+    },
+    {
+     "q": "Does Terraform automatically correct drift between runs?",
+     "o": [
+      "Yes, every hour",
+      "No, it only acts when someone runs it",
+      "Only with remote state",
+      "Only on Azure"
+     ],
+     "a": 1,
+     "why": "Terraform is not a continuous reconciler.",
+     "hint": "See Limitations."
+    },
+    {
+     "q": "What changed in August 2023?",
+     "o": [
+      "Terraform moved to Python",
+      "New releases moved from MPL 2.0 to BUSL 1.1",
+      "State was removed",
+      "Providers became paid"
+     ],
+     "a": 1,
+     "why": "Releases 1.6+ are under the Business Source License, which led to the OpenTofu fork.",
+     "hint": "See Limitations."
+    },
+    {
+     "q": "What does the AzAPI provider address?",
+     "o": [
+      "State locking",
+      "Access to Azure features before AzureRM supports them",
+      "Cross-cloud networking",
+      "Policy as code"
+     ],
+     "a": 1,
+     "why": "AzAPI calls Azure Resource Manager APIs directly, closing feature gaps.",
+     "hint": "See Limitations."
+    }
+   ],
+   "task": "Write a paragraph for and a paragraph against Terraform for a system you know.",
+   "rubric": [
+    [
+     "Uses at least two strengths with evidence",
+     4
+    ],
+    [
+     "Uses at least two limitations with evidence",
+     4
+    ],
+    [
+     "Reaches a reasoned conclusion",
+     2
+    ]
+   ]
+  },
+  "s1-04": {
+   "q": [
+    {
+     "q": "Where is the state of a Bicep deployment kept?",
+     "o": [
+      "In a .tfstate file",
+      "In Azure Resource Manager; there is no state file",
+      "In Git",
+      "In Key Vault"
+     ],
+     "a": 1,
+     "why": "Microsoft documents that Azure stores all state for Bicep.",
+     "hint": "See the Bicep paragraph."
+    },
+    {
+     "q": "Which tool continuously reconciles cloud resources and auto-corrects drift?",
+     "o": [
+      "Terraform",
+      "Ansible",
+      "Crossplane",
+      "Packer"
+     ],
+     "a": 2,
+     "why": "Crossplane runs as a Kubernetes control plane that keeps reconciling.",
+     "hint": "See the Crossplane paragraph."
+    },
+    {
+     "q": "A team must configure packages and users on 400 long-lived VMs. Best primary tool?",
+     "o": [
+      "Terraform provisioners",
+      "Ansible, Chef or Puppet",
+      "CloudFormation",
+      "Helm"
+     ],
+     "a": 1,
+     "why": "Configuration management tools are built for inside-server configuration.",
+     "hint": "See the decision matrix."
+    },
+    {
+     "q": "What is the biggest risk of using two IaC tools?",
+     "o": [
+      "Higher licence cost",
+      "Both managing the same resource and undoing each other",
+      "Slower plans",
+      "Different syntax"
+     ],
+     "a": 1,
+     "why": "Overlapping ownership causes endless drift.",
+     "hint": "See Failure scenarios."
+    }
+   ],
+   "task": "Propose a tool per layer for the bank scenario, with two criteria per choice and the hand-off points.",
+   "rubric": [
+    [
+     "Every layer has an owner (Azure, AWS, VMs, AKS workloads)",
+     3
+    ],
+    [
+     "Each choice justified with two named criteria",
+     4
+    ],
+    [
+     "Hand-offs identified with no shared ownership",
+     3
+    ]
+   ]
+  },
+  "s1-05": {
+   "q": [
+    {
+     "q": "How do Terraform Core and provider plugins communicate?",
+     "o": [
+      "Shared memory",
+      "gRPC over the plugin protocol",
+      "SSH",
+      "They are one process"
+     ],
+     "a": 1,
+     "why": "Providers are separate processes; protocol 5/6 over gRPC.",
+     "hint": "See 'The RPC boundary'."
+    },
+    {
+     "q": "Which RPC computes whether a change needs replacement?",
+     "o": [
+      "GetProviderSchema",
+      "ConfigureProvider",
+      "PlanResourceChange",
+      "ReadResource"
+     ],
+     "a": 2,
+     "why": "The provider decides in PlanResourceChange based on its schema.",
+     "hint": "See the RPC table."
+    },
+    {
+     "q": "A plan fails with AccessDenied. Which side produced the error?",
+     "o": [
+      "Terraform Core",
+      "The cloud API, relayed by the provider",
+      "The registry",
+      "The lock file"
+     ],
+     "a": 1,
+     "why": "Authorisation is decided by the cloud API.",
+     "hint": "See Failure scenarios."
+    },
+    {
+     "q": "Why commit .terraform.lock.hcl?",
+     "o": [
+      "It holds state",
+      "So every run uses identical provider versions and checksums",
+      "It stores credentials",
+      "It speeds up apply"
+     ],
+     "a": 1,
+     "why": "The lock file pins exact provider builds.",
+     "hint": "See Code walkthrough."
+    }
+   ],
+   "task": "Trace a plan with TF_LOG=trace and explain three RPC calls.",
+   "rubric": [
+    [
+     "Found GetProviderSchema, ConfigureProvider and a planning call",
+     4
+    ],
+    [
+     "Each explained correctly in own words",
+     4
+    ],
+    [
+     "Identified the protocol version from the call names",
+     2
+    ]
+   ]
+  },
+  "s1-06": {
+   "q": [
+    {
+     "q": "What does -/+ mean in a plan?",
+     "o": [
+      "Update in place",
+      "Destroy then create a replacement",
+      "Import",
+      "Refresh"
+     ],
+     "a": 1,
+     "why": "The object is replaced; data on it can be lost.",
+     "hint": "See the plan examples."
+    },
+    {
+     "q": "Why apply a saved plan in pipelines?",
+     "o": [
+      "Faster",
+      "It applies exactly what was reviewed and refuses if state changed",
+      "It skips locking",
+      "It avoids init"
+     ],
+     "a": 1,
+     "why": "A saved plan guarantees reviewed = executed.",
+     "hint": "See Code walkthrough."
+    },
+    {
+     "q": "What does terraform plan -refresh-only do?",
+     "o": [
+      "Undo drift",
+      "Record real-world changes into state without changing infrastructure",
+      "Delete state",
+      "Upgrade providers"
+     ],
+     "a": 1,
+     "why": "It accepts outside changes into state.",
+     "hint": "See 'Drift, observed'."
+    },
+    {
+     "q": "Does terraform validate catch a bucket name that is already taken?",
+     "o": [
+      "Yes",
+      "No; that fails only at apply when the API is called",
+      "Only for S3",
+      "Only with -strict"
+     ],
+     "a": 1,
+     "why": "validate checks syntax and schema, not cloud rules.",
+     "hint": "See Failure scenarios."
+    }
+   ],
+   "task": "Produce and annotate a create, update, replace and destroy plan.",
+   "rubric": [
+    [
+     "All four plan types produced",
+     4
+    ],
+    [
+     "Symbols identified correctly",
+     2
+    ],
+    [
+     "Reason for each action explained (schema, for_each key, trigger)",
+     4
+    ]
+   ]
+  },
+  "s1-07": {
+   "q": [
+    {
+     "q": "In resource \"terraform_data\" \"service\", what is \"service\"?",
+     "o": [
+      "The provider",
+      "The resource type",
+      "The local name used in the address",
+      "A variable"
+     ],
+     "a": 2,
+     "why": "Address = type.name, for example terraform_data.service.",
+     "hint": "See HCL anatomy."
+    },
+    {
+     "q": "Which file should you commit?",
+     "o": [
+      ".terraform/",
+      "terraform.tfstate",
+      ".terraform.lock.hcl",
+      "tfplan"
+     ],
+     "a": 2,
+     "why": "Commit the lock file; never state, plans or .terraform/.",
+     "hint": "See Files and what to commit."
+    },
+    {
+     "q": "When does a variable validation block run?",
+     "o": [
+      "At apply only",
+      "During plan, before any API call",
+      "At init",
+      "Never in CI"
+     ],
+     "a": 1,
+     "why": "Validation is evaluated during plan.",
+     "hint": "See the real error output."
+    },
+    {
+     "q": "Is the five-file layout mandatory?",
+     "o": [
+      "Yes",
+      "No; it is a convention, adapt it to size",
+      "Only for modules",
+      "Only on Azure"
+     ],
+     "a": 1,
+     "why": "The style guide suggests it; small configs can use one file.",
+     "hint": "See Files and what to commit."
+    }
+   ],
+   "task": "Extend the example with a third service and staging, and predict the plan before running it.",
+   "rubric": [
+    [
+     "Configuration runs and passes fmt/validate",
+     3
+    ],
+    [
+     "Prediction written before running",
+     3
+    ],
+    [
+     "Prediction compared with the real plan and differences explained",
+     4
+    ]
+   ]
+  },
+  "s2-01": {
+   "q": [
+    {
+     "q": "Where should cloud credentials come from?",
+     "o": [
+      "The provider block",
+      "terraform.tfvars",
+      "The environment: CLI sign-in locally, federated identity in CI",
+      "A local value"
+     ],
+     "a": 2,
+     "why": "Keep secrets out of code; providers read the credential chain.",
+     "hint": "See Internal working."
+    },
+    {
+     "q": "What is the Google Cloud equivalent of an Azure resource group as a container?",
+     "o": [
+      "Folder",
+      "Project",
+      "Bucket",
+      "Region"
+     ],
+     "a": 1,
+     "why": "The project holds resources in Google Cloud.",
+     "hint": "See Cloud comparison."
+    },
+    {
+     "q": "Since AzureRM 5.0, what must already be true for a storage account to deploy?",
+     "o": [
+      "Access keys enabled",
+      "Microsoft.Storage registered on the subscription",
+      "Classic portal enabled",
+      "A DynamoDB table"
+     ],
+     "a": 1,
+     "why": "AzureRM 5.0 registers no resource providers by default.",
+     "hint": "See Code walkthrough."
+    },
+    {
+     "q": "You rename aws_s3_bucket.logs to aws_s3_bucket.log_bucket without a moved block. What does plan show?",
+     "o": [
+      "No changes",
+      "Rename in place",
+      "Destroy the old bucket and create a new one",
+      "An error"
+     ],
+     "a": 2,
+     "why": "The address changed, so Terraform sees one removal and one addition.",
+     "hint": "See Failure scenarios."
+    }
+   ],
+   "task": "Deploy the storage example in one cloud and list three provider-computed attributes.",
+   "rubric": [
+    [
+     "Deployed with no credentials in code",
+     3
+    ],
+    [
+     "Correct use of state list / state show",
+     3
+    ],
+    [
+     "Three computed attributes identified and explained",
+     4
+    ]
+   ]
+  },
+  "s2-02": {
+   "q": [
+    {
+     "q": "A value is set in terraform.tfvars and with -var. Which wins?",
+     "o": [
+      "terraform.tfvars",
+      "-var",
+      "The default",
+      "The first read"
+     ],
+     "a": 1,
+     "why": "Command-line values have the highest precedence.",
+     "hint": "See the precedence list."
+    },
+    {
+     "q": "What does sensitive = true do?",
+     "o": [
+      "Encrypts the value in state",
+      "Hides the value in CLI output only",
+      "Removes it from state",
+      "Stores it in a vault"
+     ],
+     "a": 1,
+     "why": "Values are still in state and plan files in clear text.",
+     "hint": "See 'What sensitive really does'."
+    },
+    {
+     "q": "Which features keep a value out of state and plan files?",
+     "o": [
+      "sensitive",
+      "Ephemeral values and write-only arguments",
+      "Locals",
+      "Outputs"
+     ],
+     "a": 1,
+     "why": "Ephemeral values and write-only arguments are never persisted.",
+     "hint": "See 'What sensitive really does'."
+    },
+    {
+     "q": "When should you use a local instead of a variable?",
+     "o": [
+      "For secrets",
+      "For values derived inside the configuration that callers should not set",
+      "For provider versions",
+      "Never"
+     ],
+     "a": 1,
+     "why": "Locals name internal expressions.",
+     "hint": "See Code walkthrough."
+    }
+   ],
+   "task": "Create dev and prod tfvars, and reproduce the sensitive-value experiment.",
+   "rubric": [
+    [
+     "Two tfvars files with differing plans",
+     3
+    ],
+    [
+     "Secret located in state and explained",
+     4
+    ],
+    [
+     "Correct statement of what would actually protect it",
+     3
+    ]
+   ]
+  },
+  "s2-03": {
+   "q": [
+    {
+     "q": "Which creates an implicit dependency?",
+     "o": [
+      "depends_on",
+      "A reference such as aws_vpc.main.id",
+      "Same file",
+      "Alphabetical order"
+     ],
+     "a": 1,
+     "why": "References add graph edges automatically.",
+     "hint": "See Internal working."
+    },
+    {
+     "q": "By default, how many graph nodes can Terraform process concurrently?",
+     "o": [
+      "1",
+      "5",
+      "10",
+      "Unlimited"
+     ],
+     "a": 2,
+     "why": "Up to 10, changeable with -parallelism.",
+     "hint": "See Internal working."
+    },
+    {
+     "q": "In the network example, which run in parallel after the VPC?",
+     "o": [
+      "Only the subnets",
+      "The subnets and the security group",
+      "Nothing",
+      "The ingress rule and the VPC"
+     ],
+     "a": 1,
+     "why": "Both depend only on the VPC (and AZ data).",
+     "hint": "See the terraform graph output."
+    },
+    {
+     "q": "When is depends_on justified?",
+     "o": [
+      "Always",
+      "When a real dependency has no attribute reference",
+      "To speed up apply",
+      "To order outputs"
+     ],
+     "a": 1,
+     "why": "Only for dependencies Terraform cannot see.",
+     "hint": "See 'When depends_on is justified'."
+    }
+   ],
+   "task": "Predict the graph for the network plus NAT and route table, then compare with terraform graph.",
+   "rubric": [
+    [
+     "Graph drawn before running",
+     3
+    ],
+    [
+     "Parallel groups identified correctly",
+     4
+    ],
+    [
+     "Differences with real output explained",
+     3
+    ]
+   ]
+  },
+  "s3-01": {
+   "q": [
+    {
+     "q": "What does lineage identify?",
+     "o": [
+      "The provider",
+      "A unique state history",
+      "The Terraform version",
+      "The backend"
+     ],
+     "a": 1,
+     "why": "Different lineages mean different state histories.",
+     "hint": "See the field table."
+    },
+    {
+     "q": "What happens to serial on each state write?",
+     "o": [
+      "Nothing",
+      "It increments",
+      "It resets",
+      "It becomes the lock ID"
+     ],
+     "a": 1,
+     "why": "Serial increases on every write.",
+     "hint": "See the field table."
+    },
+    {
+     "q": "A resource has sensitive_attributes listed. Is its value encrypted in state?",
+     "o": [
+      "Yes",
+      "No, it is still in clear text",
+      "Only on S3",
+      "Only for outputs"
+     ],
+     "a": 1,
+     "why": "The marker affects display, not storage.",
+     "hint": "See the field table and the practical example."
+    },
+    {
+     "q": "State is lost. What will the next plan propose?",
+     "o": [
+      "No changes",
+      "To create everything again",
+      "To delete everything",
+      "To import automatically"
+     ],
+     "a": 1,
+     "why": "With no mapping, Terraform believes nothing exists.",
+     "hint": "See Failure scenarios."
+    }
+   ],
+   "task": "Inspect your state and track how lineage and serial behave across applies.",
+   "rubric": [
+    [
+     "Lineage, serial and addresses identified",
+     4
+    ],
+    [
+     "Serial change after re-apply explained",
+     3
+    ],
+    [
+     "Used terraform state commands, not hand edits",
+     3
+    ]
+   ]
+  },
+  "s3-02": {
+   "q": [
+    {
+     "q": "Which S3 backend argument enables the current recommended locking?",
+     "o": [
+      "dynamodb_table",
+      "use_lockfile = true",
+      "lock = true",
+      "encrypt = true"
+     ],
+     "a": 1,
+     "why": "DynamoDB locking is deprecated; use_lockfile writes a lock object in S3.",
+     "hint": "See Code walkthrough."
+    },
+    {
+     "q": "Can a backend block use var.environment?",
+     "o": [
+      "Yes",
+      "No; use partial configuration with -backend-config",
+      "Only for key",
+      "Only on Azure"
+     ],
+     "a": 1,
+     "why": "Backends are configured before variables are evaluated.",
+     "hint": "See Internal working."
+    },
+    {
+     "q": "Which authentication does HashiCorp recommend for the azurerm backend?",
+     "o": [
+      "Storage access keys",
+      "Microsoft Entra ID, ideally workload identity federation",
+      "SAS tokens in code",
+      "Anonymous"
+     ],
+     "a": 1,
+     "why": "Access keys are kept only for backwards compatibility.",
+     "hint": "See Code walkthrough."
+    },
+    {
+     "q": "When is terraform force-unlock safe?",
+     "o": [
+      "Always",
+      "Only after confirming no run is active",
+      "Before every apply",
+      "Never"
+     ],
+     "a": 1,
+     "why": "Forcing an active lock can corrupt state.",
+     "hint": "See Failure scenarios."
+    }
+   ],
+   "task": "Migrate the lab's state to a versioned remote backend and reproduce a lock conflict.",
+   "rubric": [
+    [
+     "Remote backend with versioning configured",
+     3
+    ],
+    [
+     "Migration done with -migrate-state",
+     3
+    ],
+    [
+     "Lock error captured and every field explained",
+     4
+    ]
+   ]
+  },
+  "s13-01": {
+   "q": [
+    {
+     "q": "Which tool is built to create machine images?",
+     "o": [
+      "Terraform",
+      "Packer",
+      "Helm",
+      "Flux"
+     ],
+     "a": 1,
+     "why": "Packer builds versioned images.",
+     "hint": "See the layer table."
+    },
+    {
+     "q": "What does HashiCorp call provisioners?",
+     "o": [
+      "Best practice",
+      "A last resort",
+      "Deprecated",
+      "Mandatory"
+     ],
+     "a": 1,
+     "why": "Prefer images, cloud-init or config management.",
+     "hint": "See Why it matters."
+    },
+    {
+     "q": "Application releases are deployed by changing an image tag in Terraform. Better option?",
+     "o": [
+      "More Terraform workspaces",
+      "GitOps with Argo CD or Flux for releases",
+      "Provisioners",
+      "Larger state"
+     ],
+     "a": 1,
+     "why": "Release tooling gives proper rollback and keeps infra plans stable.",
+     "hint": "See Practical example."
+    },
+    {
+     "q": "When is ignore_changes appropriate?",
+     "o": [
+      "Broadly, for all attributes",
+      "Narrowly, when another system legitimately owns one attribute",
+      "Never",
+      "To hide drift from audits"
+     ],
+     "a": 1,
+     "why": "Use it for a specific attribute and document why.",
+     "hint": "See Best practices."
+    }
+   ],
+   "task": "Draw the bank's integration architecture with every hand-off labelled.",
+   "rubric": [
+    [
+     "Each layer owned by exactly one tool",
+     4
+    ],
+    [
+     "Every hand-off names the data passed",
+     4
+    ],
+    [
+     "No unjustified use of provisioners",
+     2
+    ]
+   ]
+  },
+  "s2-04": {
+   "q": [
+    {
+     "q": "A data source's argument depends on a resource that will be created in this run. When is it read?",
+     "o": [
+      "At init",
+      "During plan, as normal",
+      "During apply, because its input is unknown at plan",
+      "Never"
+     ],
+     "a": 2,
+     "why": "Reads with unknown inputs are deferred to apply and shown as <= read during apply.",
+     "hint": "See Internal working."
+    },
+    {
+     "q": "Which data source rendered its value without calling the AWS API in the example?",
+     "o": [
+      "aws_vpc",
+      "aws_iam_policy_document",
+      "aws_availability_zones",
+      "aws_caller_identity"
+     ],
+     "a": 1,
+     "why": "aws_iam_policy_document is computed inside the provider.",
+     "hint": "See Practical example."
+    },
+    {
+     "q": "Should a configuration use a data source to read an object it also manages?",
+     "o": [
+      "Yes, always",
+      "No; reference the resource directly",
+      "Only for tags",
+      "Only on Azure"
+     ],
+     "a": 1,
+     "why": "References carry both value and dependency.",
+     "hint": "See When to use and when not to use."
+    },
+    {
+     "q": "Why is an unpinned 'latest image' data source risky in production?",
+     "o": [
+      "It is slow",
+      "A new image can make plans propose replacing servers",
+      "It breaks state",
+      "It needs extra IAM"
+     ],
+     "a": 1,
+     "why": "The looked-up ID changes, so dependent resources change.",
+     "hint": "See Failure scenarios."
+    }
+   ],
+   "task": "Change the read-back data source to read a file known at plan time and explain the difference in the plan.",
+   "rubric": [
+    [
+     "Working configuration with both data sources",
+     3
+    ],
+    [
+     "Correctly identifies plan-time vs apply-time reads",
+     4
+    ],
+    [
+     "Explains the effect on reviewability",
+     3
+    ]
+   ]
+  },
+  "s2-05": {
+   "q": [
+    {
+     "q": "In what order does a for expression iterate over a map?",
+     "o": [
+      "Declaration order",
+      "Lexical key order",
+      "Random",
+      "Value order"
+     ],
+     "a": 1,
+     "why": "Maps and objects iterate by key in lexical order.",
+     "hint": "See the console results table."
+    },
+    {
+     "q": "What does [for name, s in var.subnets : name if s.public] return?",
+     "o": [
+      "A map",
+      "A list of public subnet names",
+      "A set of CIDRs",
+      "A boolean"
+     ],
+     "a": 1,
+     "why": "A for expression in brackets with an if filter builds a list.",
+     "hint": "See the locals block."
+    },
+    {
+     "q": "What does try(var.subnets[\"db\"].cidr, \"none\") return when there is no db key?",
+     "o": [
+      "An error",
+      "null",
+      "\"none\"",
+      "An empty string"
+     ],
+     "a": 2,
+     "why": "try returns the first expression that does not error.",
+     "hint": "See the table."
+    },
+    {
+     "q": "Who evaluates HCL functions?",
+     "o": [
+      "The cloud provider",
+      "The provider plugin",
+      "Terraform Core",
+      "The backend"
+     ],
+     "a": 2,
+     "why": "Functions are part of Core and work the same with every provider.",
+     "hint": "See Internal working."
+    }
+   ],
+   "task": "Write three locals from the subnets variable and verify them in terraform console.",
+   "rubric": [
+    [
+     "Private CIDR list correct",
+     3
+    ],
+    [
+     "Name-to-10th-host map correct using cidrhost",
+     4
+    ],
+    [
+     "Public count correct and console output included",
+     3
+    ]
+   ]
+  },
+  "s2-06": {
+   "q": [
+    {
+     "q": "With count, you remove the middle item of three. What happens to the last item?",
+     "o": [
+      "Nothing",
+      "Its index shifts, so it is updated or replaced",
+      "It is imported",
+      "It is renamed safely"
+     ],
+     "a": 1,
+     "why": "Count addresses are positional; later items shift.",
+     "hint": "See the executed count example."
+    },
+    {
+     "q": "What does for_each require as input?",
+     "o": [
+      "Any list",
+      "A map or a set of strings known at plan time",
+      "A number",
+      "An unknown value"
+     ],
+     "a": 1,
+     "why": "Keys must be known and unique.",
+     "hint": "See Failure scenarios."
+    },
+    {
+     "q": "How do you switch count to for_each without recreating objects?",
+     "o": [
+      "terraform taint",
+      "moved blocks mapping each index to a key",
+      "-refresh=false",
+      "ignore_changes"
+     ],
+     "a": 1,
+     "why": "moved blocks re-address existing objects.",
+     "hint": "See Migrating from count to for_each."
+    },
+    {
+     "q": "Best choice for an optional resource that exists or not?",
+     "o": [
+      "for_each over a list",
+      "count = var.enabled ? 1 : 0",
+      "dynamic block",
+      "depends_on"
+     ],
+     "a": 1,
+     "why": "count 0 or 1 is the clear on/off switch.",
+     "hint": "See the decision table."
+    }
+   ],
+   "task": "Migrate three count instances to for_each with moved blocks, reaching a zero-change plan.",
+   "rubric": [
+    [
+     "Initial count configuration applied",
+     2
+    ],
+    [
+     "moved blocks map every instance correctly",
+     4
+    ],
+    [
+     "Final plan shows 0/0/0 and removal of one key affects only that key",
+     4
+    ]
+   ]
+  },
+  "s2-07": {
+   "q": [
+    {
+     "q": "What does a dynamic block generate?",
+     "o": [
+      "Resources",
+      "Nested blocks inside one resource",
+      "Modules",
+      "Providers"
+     ],
+     "a": 1,
+     "why": "It repeats nested blocks such as ingress.",
+     "hint": "See Concept."
+    },
+    {
+     "q": "Inside content {}, how do you reach the current element of dynamic \"ingress\"?",
+     "o": [
+      "each.value",
+      "ingress.value",
+      "count.index",
+      "self.value"
+     ],
+     "a": 1,
+     "why": "The iterator is named after the block unless iterator is set.",
+     "hint": "See Internal working."
+    },
+    {
+     "q": "Why does the AWS provider recommend standalone rule resources over inline ingress blocks?",
+     "o": [
+      "They are cheaper",
+      "Each rule gets its own address and avoids inline/standalone conflicts",
+      "They are faster to plan",
+      "Inline blocks are deprecated in Terraform"
+     ],
+     "a": 1,
+     "why": "Separate resources change independently and do not conflict.",
+     "hint": "See Code walkthrough."
+    },
+    {
+     "q": "Can a dynamic block generate a lifecycle block?",
+     "o": [
+      "Yes",
+      "No"
+     ],
+     "a": 1,
+     "why": "Meta-argument blocks cannot be generated dynamically.",
+     "hint": "See Internal working."
+    }
+   ],
+   "task": "Rewrite the security group using standalone ingress rule resources with for_each.",
+   "rubric": [
+    [
+     "Passes terraform validate",
+     3
+    ],
+    [
+     "for_each over a map keyed by rule name",
+     4
+    ],
+    [
+     "Clear explanation of the reviewer impact",
+     3
+    ]
+   ]
+  },
+  "s2-08": {
+   "q": [
+    {
+     "q": "Which plan symbol shows create_before_destroy in action?",
+     "o": [
+      "-/+",
+      "+/-",
+      "~",
+      "<="
+     ],
+     "a": 1,
+     "why": "+/- means create the replacement first, then destroy.",
+     "hint": "See the executed output."
+    },
+    {
+     "q": "You delete a resource block that had prevent_destroy = true. What does plan do?",
+     "o": [
+      "Errors",
+      "Plans to destroy it",
+      "Ignores it",
+      "Imports it"
+     ],
+     "a": 1,
+     "why": "The protection lived in the deleted configuration.",
+     "hint": "See The trap: deleting the block."
+    },
+    {
+     "q": "What is the risk of ignore_changes = all?",
+     "o": [
+      "Slower plans",
+      "Drift on that resource becomes permanent and invisible",
+      "State corruption",
+      "Provider crash"
+     ],
+     "a": 1,
+     "why": "Terraform stops reconciling any attribute.",
+     "hint": "See Failure scenarios."
+    },
+    {
+     "q": "Why can create_before_destroy fail with a fixed bucket name?",
+     "o": [
+      "Buckets cannot be replaced",
+      "The new object cannot use the name the old one still holds",
+      "It needs depends_on",
+      "It requires a moved block"
+     ],
+     "a": 1,
+     "why": "Both objects exist at once.",
+     "hint": "See Code walkthrough."
+    }
+   ],
+   "task": "Reproduce the three lifecycle experiments and add a postcondition.",
+   "rubric": [
+    [
+     "replace_triggered_by and create_before_destroy plan reproduced",
+     3
+    ],
+    [
+     "prevent_destroy error and the deleted-block trap both shown",
+     4
+    ],
+    [
+     "Working postcondition with its error output",
+     3
+    ]
+   ]
+  },
+  "s2-09": {
+   "q": [
+    {
+     "q": "A creation-time provisioner fails. What state is the resource in?",
+     "o": [
+      "Deleted",
+      "Tainted: the next plan replaces it",
+      "Imported",
+      "Unchanged"
+     ],
+     "a": 1,
+     "why": "Terraform marks it tainted.",
+     "hint": "See the executed example."
+    },
+    {
+     "q": "Does changing a provisioner's command affect existing resources?",
+     "o": [
+      "Yes, on next apply",
+      "No, provisioners run only at creation (or destroy)",
+      "Only with -refresh-only",
+      "Only on AWS"
+     ],
+     "a": 1,
+     "why": "Provisioners are one-time actions.",
+     "hint": "See Internal working."
+    },
+    {
+     "q": "Best replacement for remote-exec to configure a VM at first boot?",
+     "o": [
+      "A bigger CI runner",
+      "cloud-init via the provider's user data argument",
+      "depends_on",
+      "A data source"
+     ],
+     "a": 1,
+     "why": "Runs inside the VM, no inbound access needed.",
+     "hint": "See Better alternatives."
+    },
+    {
+     "q": "How does HashiCorp describe provisioners?",
+     "o": [
+      "Recommended",
+      "A last resort",
+      "Deprecated and removed",
+      "Required for VMs"
+     ],
+     "a": 1,
+     "why": "Prefer other mechanisms.",
+     "hint": "See Concept."
+    }
+   ],
+   "task": "Replace a provisioner-based bootstrap with cloud-init and list the access the runner no longer needs.",
+   "rubric": [
+    [
+     "Valid configuration using the provider's user data argument",
+     4
+    ],
+    [
+     "Bootstrap logic moved into cloud-init correctly",
+     3
+    ],
+    [
+     "Access reductions listed (SSH keys, network paths)",
+     3
+    ]
+   ]
+  },
+  "s3-03": {
+   "q": [
+    {
+     "q": "What does terraform apply -refresh-only change?",
+     "o": [
+      "Infrastructure",
+      "Only state, to match reality",
+      "Configuration files",
+      "Provider versions"
+     ],
+     "a": 1,
+     "why": "It records outside changes without touching infrastructure.",
+     "hint": "See the modes table."
+    },
+    {
+     "q": "Why did plan -refresh=false report no changes in the example?",
+     "o": [
+      "Nothing had drifted",
+      "Terraform never read the real object",
+      "The provider was offline",
+      "Locking"
+     ],
+     "a": 1,
+     "why": "Without refresh, Terraform plans on stale state.",
+     "hint": "See Practical example."
+    },
+    {
+     "q": "Which exit code does plan -detailed-exitcode return when changes are present?",
+     "o": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "why": "0 = no changes, 1 = error, 2 = changes.",
+     "hint": "See Practical example."
+    },
+    {
+     "q": "An intended console change should stay. Best fix?",
+     "o": [
+      "Ignore it",
+      "Update the code to match, then apply",
+      "Run -refresh=false forever",
+      "Delete the state"
+     ],
+     "a": 1,
+     "why": "Otherwise the next normal plan undoes it.",
+     "hint": "See Best practices."
+    }
+   ],
+   "task": "Produce three plans after a manual change and explain the differences and exit codes.",
+   "rubric": [
+    [
+     "All three plan modes run",
+     3
+    ],
+    [
+     "Differences explained correctly",
+     4
+    ],
+    [
+     "Exit codes recorded and interpreted",
+     3
+    ]
+   ]
+  },
+  "s3-04": {
+   "q": [
+    {
+     "q": "Why prefer import blocks over terraform import?",
+     "o": [
+      "They are faster",
+      "They go through plan and review",
+      "They need no ID",
+      "They create resources"
+     ],
+     "a": 1,
+     "why": "Import blocks are planned, reviewable and repeatable.",
+     "hint": "See Internal working."
+    },
+    {
+     "q": "What should a good import plan show?",
+     "o": [
+      "Only 'will be imported' and no other changes",
+      "Several updates",
+      "A replacement",
+      "Nothing at all"
+     ],
+     "a": 0,
+     "why": "Any change means configuration does not match reality yet.",
+     "hint": "See Code walkthrough."
+    },
+    {
+     "q": "Where do you find the ID format for importing a resource?",
+     "o": [
+      "Always the name",
+      "The resource's Import section in the provider docs",
+      "terraform console",
+      "The state file"
+     ],
+     "a": 1,
+     "why": "Formats vary per resource.",
+     "hint": "See Import IDs differ by provider."
+    },
+    {
+     "q": "Is generated configuration ready to commit as-is?",
+     "o": [
+      "Yes",
+      "No, it is a draft to clean and review",
+      "Only on Azure",
+      "Only with -refresh-only"
+     ],
+     "a": 1,
+     "why": "It sets every attribute and is marked experimental.",
+     "hint": "See Code walkthrough."
+    }
+   ],
+   "task": "Import a hand-made resource with import blocks and reach a zero-change import plan.",
+   "rubric": [
+    [
+     "Correct import block with a valid ID",
+     3
+    ],
+    [
+     "Generated config cleaned (no nulls, variables used)",
+     3
+    ],
+    [
+     "Final plan: 1 to import, 0 add/change/destroy",
+     4
+    ]
+   ]
+  },
+  "s3-05": {
+   "q": [
+    {
+     "q": "What does a moved block change?",
+     "o": [
+      "The real object",
+      "Only the address in state",
+      "The provider",
+      "The backend"
+     ],
+     "a": 1,
+     "why": "No API call changes the object.",
+     "hint": "See Internal working."
+    },
+    {
+     "q": "How do you stop managing an object without destroying it?",
+     "o": [
+      "Delete the resource block",
+      "removed block with destroy = false",
+      "prevent_destroy",
+      "-refresh-only"
+     ],
+     "a": 1,
+     "why": "Deleting the block destroys it.",
+     "hint": "See Practical example 2."
+    },
+    {
+     "q": "What is the danger of terraform init -reconfigure during a backend change?",
+     "o": [
+      "Nothing",
+      "It does not copy state, so Terraform may see an empty state",
+      "It deletes the bucket",
+      "It upgrades providers"
+     ],
+     "a": 1,
+     "why": "Use -migrate-state to copy.",
+     "hint": "See Practical example 3."
+    },
+    {
+     "q": "Why keep moved blocks after applying them?",
+     "o": [
+      "They are required forever",
+      "Other states or module users may not have applied them yet",
+      "They speed up plans",
+      "They lock state"
+     ],
+     "a": 1,
+     "why": "Removing them early brings back destroy-and-create for others.",
+     "hint": "See Best practices."
+    }
+   ],
+   "task": "Rename one resource and move another into a module in one zero-change refactor.",
+   "rubric": [
+    [
+     "Rename handled with moved",
+     3
+    ],
+    [
+     "Module move handled with moved",
+     3
+    ],
+    [
+     "Plan shows 0 add, 0 change, 0 destroy",
+     4
+    ]
+   ]
+  },
+  "s3-06": {
+   "q": [
+    {
+     "q": "Terraform refuses to push a state with a different lineage. Why?",
+     "o": [
+      "It is larger",
+      "It belongs to an unrelated history",
+      "Its serial is higher",
+      "It is encrypted"
+     ],
+     "a": 1,
+     "why": "Lineage identifies a state history.",
+     "hint": "See Internal working."
+    },
+    {
+     "q": "State is lost but infrastructure still exists. What does plan propose?",
+     "o": [
+      "No changes",
+      "Creating everything again",
+      "Destroying everything",
+      "Importing automatically"
+     ],
+     "a": 1,
+     "why": "Without the mapping Terraform thinks nothing exists.",
+     "hint": "See the executed example."
+    },
+    {
+     "q": "Where should state storage live relative to the workloads?",
+     "o": [
+      "Same account for simplicity",
+      "A separate, tightly controlled account, subscription or project",
+      "On a laptop",
+      "In Git"
+     ],
+     "a": 1,
+     "why": "Losing the workload account must not lose its state.",
+     "hint": "See Disaster recovery for state itself."
+    },
+    {
+     "q": "Do plan files need the same protection as state?",
+     "o": [
+      "No",
+      "Yes, they contain the same sensitive values"
+     ],
+     "a": 1,
+     "why": "Plans hold values in clear text too.",
+     "hint": "See Security controls."
+    }
+   ],
+   "task": "Restore a previous state version from storage versioning and document the plans.",
+   "rubric": [
+    [
+     "Versioning enabled on state storage",
+     2
+    ],
+    [
+     "Restore performed with documented commands",
+     4
+    ],
+    [
+     "Plans before and after explained",
+     4
+    ]
+   ]
+  }
+ },
+ "placement": [
+  {
+   "q": "What does terraform plan do?",
+   "o": [
+    "Creates resources",
+    "Shows proposed changes without making them",
+    "Downloads providers",
+    "Formats code"
+   ],
+   "a": 1,
+   "lv": "Beginner"
+  },
+  {
+   "q": "Which file pins exact provider versions?",
+   "o": [
+    "terraform.tfstate",
+    ".terraform.lock.hcl",
+    "main.tf",
+    "terraform.tfvars"
+   ],
+   "a": 1,
+   "lv": "Beginner"
+  },
+  {
+   "q": "Which creates an implicit dependency?",
+   "o": [
+    "depends_on",
+    "A reference to another resource's attribute",
+    "File order",
+    "A comment"
+   ],
+   "a": 1,
+   "lv": "Beginner"
+  },
+  {
+   "q": "Does sensitive = true keep a value out of state?",
+   "o": [
+    "Yes",
+    "No"
+   ],
+   "a": 1,
+   "lv": "Intermediate"
+  },
+  {
+   "q": "How do you rename a resource address without recreating the object?",
+   "o": [
+    "terraform taint",
+    "A moved block",
+    "Edit the state JSON",
+    "ignore_changes"
+   ],
+   "a": 1,
+   "lv": "Intermediate"
+  },
+  {
+   "q": "You need one resource per name in a set of strings, stable when one is removed. Best choice?",
+   "o": [
+    "count",
+    "for_each",
+    "dynamic block",
+    "depends_on"
+   ],
+   "a": 1,
+   "lv": "Intermediate"
+  },
+  {
+   "q": "How should a root module consume a shared module safely?",
+   "o": [
+    "Track the main branch",
+    "Pin a version",
+    "Copy the files",
+    "Use a workspace"
+   ],
+   "a": 1,
+   "lv": "Intermediate"
+  },
+  {
+   "q": "Best way for CI to authenticate to a cloud?",
+   "o": [
+    "Long-lived keys in pipeline variables",
+    "Federated workload identity with short-lived tokens",
+    "An admin password",
+    "Keys in tfvars"
+   ],
+   "a": 1,
+   "lv": "Advanced"
+  },
+  {
+   "q": "What does a mock_provider in terraform test let you do?",
+   "o": [
+    "Run tests without real cloud credentials or resources",
+    "Encrypt state",
+    "Import resources",
+    "Lint code"
+   ],
+   "a": 0,
+   "lv": "Advanced"
+  },
+  {
+   "q": "When does a mature pipeline apply to production?",
+   "o": [
+    "On every commit",
+    "After review and approval, using the saved plan",
+    "Nightly with auto-approve",
+    "Before plan"
+   ],
+   "a": 1,
+   "lv": "Advanced"
+  },
+  {
+   "q": "What is the Terraform Plugin Framework used for?",
+   "o": [
+    "Writing modules",
+    "Building custom providers in Go",
+    "Running policies",
+    "Storing state"
+   ],
+   "a": 1,
+   "lv": "Expert"
+  },
+  {
+   "q": "An AI agent proposes a Terraform change for production. What is the safe default?",
+   "o": [
+    "Let it apply if tests pass",
+    "Proposal only: a human reviews the plan and approves",
+    "Disable plans",
+    "Give it admin credentials"
+   ],
+   "a": 1,
+   "lv": "Expert"
+  }
+ ],
+ "passRule": "All questions correct. Explanations for missed questions are revealed only after you pass or after three attempts."
+}

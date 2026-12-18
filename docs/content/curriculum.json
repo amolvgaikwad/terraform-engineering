@@ -1,0 +1,1634 @@
+{
+ "versions": {
+  "terraform": "1.17.3",
+  "aws": "6.75.0",
+  "azurerm": "5.16.0",
+  "google": "8.12.0",
+  "checked": "2026-12-18",
+  "where": "https://releases.hashicorp.com/"
+ },
+ "levels": [
+  {
+   "k": "Beginner",
+   "d": "Can explain Infrastructure as Code and write simple Terraform configurations.",
+   "stages": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "k": "Intermediate",
+   "d": "Can build reusable modules, understand state, manage resources and deploy cloud infrastructure.",
+   "stages": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "k": "Advanced",
+   "d": "Can design production architecture, implement CI/CD, secure state, test infrastructure and troubleshoot complex problems.",
+   "stages": [
+    6,
+    7,
+    9,
+    10,
+    13
+   ]
+  },
+  {
+   "k": "Expert",
+   "d": "Can design enterprise platforms, govern at scale, make technology decisions, develop providers and integrate AI safely.",
+   "stages": [
+    8,
+    11,
+    12,
+    14,
+    15
+   ]
+  }
+ ],
+ "stages": [
+  {
+   "n": 0,
+   "t": "Engineering foundations",
+   "lvl": "Beginner",
+   "why": "Only the background Terraform assumes: networking, identity, Git, data formats and the shell."
+  },
+  {
+   "n": 1,
+   "t": "Infrastructure as Code and Terraform",
+   "lvl": "Beginner",
+   "why": "The engineering problem, the tool's design, its alternatives, and how it works inside."
+  },
+  {
+   "n": 2,
+   "t": "Terraform core engineering",
+   "lvl": "Beginner",
+   "why": "The language: providers, resources, inputs, outputs, expressions and dependencies."
+  },
+  {
+   "n": 3,
+   "t": "State engineering",
+   "lvl": "Intermediate",
+   "why": "How Terraform remembers the world, and how to keep that memory safe."
+  },
+  {
+   "n": 4,
+   "t": "Modules and design patterns",
+   "lvl": "Intermediate",
+   "why": "Reusable interfaces, composition and versioning."
+  },
+  {
+   "n": 5,
+   "t": "Multi-cloud engineering",
+   "lvl": "Intermediate",
+   "why": "Azure, AWS and Google Cloud tracks: what differs and why."
+  },
+  {
+   "n": 6,
+   "t": "Production design patterns",
+   "lvl": "Advanced",
+   "why": "State boundaries, environment separation, landing zones and networking topologies."
+  },
+  {
+   "n": 7,
+   "t": "Secure Terraform engineering",
+   "lvl": "Advanced",
+   "why": "Identity, secrets, state protection, policy and supply chain."
+  },
+  {
+   "n": 8,
+   "t": "Highly sensitive production environments",
+   "lvl": "Expert",
+   "why": "Regulated industries: separation of duties, protected plans, audit and recovery."
+  },
+  {
+   "n": 9,
+   "t": "Testing and code quality",
+   "lvl": "Advanced",
+   "why": "What each check proves, and what it cannot prove."
+  },
+  {
+   "n": 10,
+   "t": "CI/CD and automation",
+   "lvl": "Advanced",
+   "why": "Pipelines, approvals and promotion on five platforms."
+  },
+  {
+   "n": 11,
+   "t": "Terraform at scale",
+   "lvl": "Expert",
+   "why": "Many teams, many states, governance and operating models."
+  },
+  {
+   "n": 12,
+   "t": "Terraform and AI",
+   "lvl": "Expert",
+   "why": "Assistants, MCP and agents, with human approval and clear limits."
+  },
+  {
+   "n": 13,
+   "t": "What Terraform cannot do well",
+   "lvl": "Advanced",
+   "why": "Where other tools are the better choice and how they fit together."
+  },
+  {
+   "n": 14,
+   "t": "Expert and master level",
+   "lvl": "Expert",
+   "why": "Provider development, performance and large refactors."
+  },
+  {
+   "n": 15,
+   "t": "Capstone projects",
+   "lvl": "Expert",
+   "why": "Ten end-to-end builds, each with requirements, tests and a security review."
+  }
+ ],
+ "lessons": [
+  {
+   "id": "s0-01",
+   "stage": 0,
+   "t": "Prerequisites: what you need before Terraform, and why",
+   "status": "published",
+   "min": 10,
+   "obj": [
+    "Name the prerequisite skills Terraform assumes",
+    "Explain where each one shows up in real Terraform work",
+    "Self-assess which gaps to close first"
+   ],
+   "pre": [],
+   "src": [
+    {
+     "t": "Git documentation",
+     "u": "https://git-scm.com/doc"
+    },
+    {
+     "t": "AWS: What is IAM?",
+     "u": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"
+    },
+    {
+     "t": "Microsoft Learn: What is Azure RBAC?",
+     "u": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+    },
+    {
+     "t": "Google Cloud: IAM overview",
+     "u": "https://cloud.google.com/iam/docs/overview"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "Not applicable (no provider code)",
+   "verified": "2026-12-18",
+   "code": "No code in this lesson.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": [
+    "Linux and shell",
+    "Networking, IP, DNS, routing, firewalls",
+    "HTTP/TLS",
+    "Cloud concepts",
+    "IAM",
+    "Git",
+    "JSON/YAML",
+    "Programming basics"
+   ]
+  },
+  {
+   "id": "s1-01",
+   "stage": 1,
+   "t": "The problem: running infrastructure by hand",
+   "status": "published",
+   "min": 12,
+   "obj": [
+    "Describe five failure modes of manual provisioning",
+    "Explain configuration drift and why it is expensive",
+    "Connect each failure mode to a business cost"
+   ],
+   "pre": [
+    "s0-01"
+   ],
+   "src": [
+    {
+     "t": "Terraform: What is Terraform?",
+     "u": "https://developer.hashicorp.com/terraform/intro"
+    },
+    {
+     "t": "Microsoft Learn: What is infrastructure as code?",
+     "u": "https://learn.microsoft.com/en-us/devops/deliver/what-is-infrastructure-as-code"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "Not applicable (no provider code)",
+   "verified": "2026-12-18",
+   "code": "No code in this lesson.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s1-02",
+   "stage": 1,
+   "t": "Infrastructure as Code: declarative vs imperative",
+   "status": "published",
+   "min": 12,
+   "obj": [
+    "Define Infrastructure as Code",
+    "Explain declarative and imperative provisioning with a working comparison",
+    "Explain why declarative tools need a record of what they manage"
+   ],
+   "pre": [
+    "s1-01"
+   ],
+   "src": [
+    {
+     "t": "Terraform: What is Terraform?",
+     "u": "https://developer.hashicorp.com/terraform/intro"
+    },
+    {
+     "t": "AWS CLI: create-bucket",
+     "u": "https://docs.aws.amazon.com/cli/latest/reference/s3api/create-bucket.html"
+    },
+    {
+     "t": "Terraform: aws_s3_bucket",
+     "u": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "hashicorp/aws 6.75.0",
+   "verified": "2026-12-18",
+   "code": "HCL snippet validated as part of the AWS storage lab (terraform validate, Terraform 1.17.3, AWS provider 6.75.0). Bash snippet reviewed only, not executed.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s1-03",
+   "stage": 1,
+   "t": "Why Terraform exists: design philosophy, strengths and limits",
+   "status": "published",
+   "min": 15,
+   "obj": [
+    "Explain the design choices behind Terraform: plan before apply, providers, state, graph",
+    "List Terraform's real strengths",
+    "List its limitations and the licence change"
+   ],
+   "pre": [
+    "s1-02"
+   ],
+   "src": [
+    {
+     "t": "Terraform: What is Terraform?",
+     "u": "https://developer.hashicorp.com/terraform/intro"
+    },
+    {
+     "t": "How Terraform works with plugins",
+     "u": "https://developer.hashicorp.com/terraform/plugin/how-terraform-works"
+    },
+    {
+     "t": "Purpose of Terraform state",
+     "u": "https://developer.hashicorp.com/terraform/language/state/purpose"
+    },
+    {
+     "t": "Terraform licence (BUSL 1.1)",
+     "u": "https://github.com/hashicorp/terraform/blob/main/LICENSE"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "Not applicable (no provider code)",
+   "verified": "2026-12-18",
+   "code": "No code in this lesson.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s1-04",
+   "stage": 1,
+   "t": "Terraform vs the alternatives: a decision framework",
+   "status": "published",
+   "min": 25,
+   "obj": [
+    "Compare Terraform with nine alternative approaches on architecture and trade-offs",
+    "Choose a tool for a scenario using explicit criteria",
+    "Design combinations where tools work together"
+   ],
+   "pre": [
+    "s1-03"
+   ],
+   "src": [
+    {
+     "t": "OpenTofu docs",
+     "u": "https://opentofu.org/docs/"
+    },
+    {
+     "t": "OpenTofu state encryption",
+     "u": "https://opentofu.org/docs/language/state/encryption/"
+    },
+    {
+     "t": "Pulumi IaC concepts",
+     "u": "https://www.pulumi.com/docs/iac/concepts/"
+    },
+    {
+     "t": "AWS CloudFormation user guide",
+     "u": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+    },
+    {
+     "t": "AWS CDK v2 guide",
+     "u": "https://docs.aws.amazon.com/cdk/v2/guide/home.html"
+    },
+    {
+     "t": "Microsoft Learn: What is Bicep?",
+     "u": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview"
+    },
+    {
+     "t": "Ansible documentation",
+     "u": "https://docs.ansible.com/"
+    },
+    {
+     "t": "Puppet documentation",
+     "u": "https://www.puppet.com/docs"
+    },
+    {
+     "t": "Chef documentation",
+     "u": "https://docs.chef.io/"
+    },
+    {
+     "t": "What's Crossplane?",
+     "u": "https://docs.crossplane.io/latest/whats-crossplane/"
+    },
+    {
+     "t": "Helm docs",
+     "u": "https://helm.sh/docs/"
+    },
+    {
+     "t": "Kustomize reference",
+     "u": "https://kubectl.docs.kubernetes.io/references/kustomize/"
+    },
+    {
+     "t": "Google Cloud Infrastructure Manager",
+     "u": "https://cloud.google.com/infrastructure-manager/docs/overview"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "Not applicable (no provider code)",
+   "verified": "2026-12-18",
+   "code": "No code in this lesson.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s1-05",
+   "stage": 1,
+   "t": "Inside Terraform: Core, providers and the RPC boundary",
+   "status": "published",
+   "min": 20,
+   "obj": [
+    "Trace a change from configuration to cloud API and back to state",
+    "Explain the responsibilities of Core and of a provider plugin",
+    "Name the main plugin-protocol calls and when they happen"
+   ],
+   "pre": [
+    "s1-03"
+   ],
+   "src": [
+    {
+     "t": "How Terraform works with plugins",
+     "u": "https://developer.hashicorp.com/terraform/plugin/how-terraform-works"
+    },
+    {
+     "t": "Terraform plugin protocol",
+     "u": "https://developer.hashicorp.com/terraform/plugin/terraform-plugin-protocol"
+    },
+    {
+     "t": "Resource graph internals",
+     "u": "https://developer.hashicorp.com/terraform/internals/graph"
+    },
+    {
+     "t": "Dependency lock file",
+     "u": "https://developer.hashicorp.com/terraform/language/files/dependency-lock"
+    },
+    {
+     "t": "Version constraints",
+     "u": "https://developer.hashicorp.com/terraform/language/expressions/version-constraints"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "hashicorp/aws 6.75.0",
+   "verified": "2026-12-18",
+   "code": "versions.tf validated with Terraform 1.17.3.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s1-06",
+   "stage": 1,
+   "t": "The lifecycle, stage by stage: from init to drift",
+   "status": "published",
+   "min": 20,
+   "obj": [
+    "Explain what happens internally in init, validate, plan, apply and refresh",
+    "Read plan symbols: create, update, replace, destroy",
+    "Explain how drift is detected and handled"
+   ],
+   "pre": [
+    "s1-05"
+   ],
+   "src": [
+    {
+     "t": "Core workflow",
+     "u": "https://developer.hashicorp.com/terraform/intro/core-workflow"
+    },
+    {
+     "t": "terraform init",
+     "u": "https://developer.hashicorp.com/terraform/cli/commands/init"
+    },
+    {
+     "t": "terraform plan",
+     "u": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+    },
+    {
+     "t": "terraform apply",
+     "u": "https://developer.hashicorp.com/terraform/cli/commands/apply"
+    },
+    {
+     "t": "terraform_data",
+     "u": "https://developer.hashicorp.com/terraform/language/resources/terraform-data"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "Built-in terraform provider",
+   "verified": "2026-12-18",
+   "code": "Executed: every plan and apply output in this lesson was produced by Terraform 1.17.3 with the built-in terraform_data resource (no cloud account).",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s1-07",
+   "stage": 1,
+   "t": "Install, CLI and HCL fundamentals",
+   "status": "published",
+   "min": 15,
+   "obj": [
+    "Install and pin a Terraform version",
+    "Read HCL: blocks, arguments, expressions, types",
+    "Lay out a configuration in files and know which files to commit"
+   ],
+   "pre": [
+    "s1-05"
+   ],
+   "src": [
+    {
+     "t": "Install Terraform",
+     "u": "https://developer.hashicorp.com/terraform/install"
+    },
+    {
+     "t": "Configuration syntax",
+     "u": "https://developer.hashicorp.com/terraform/language/syntax/configuration"
+    },
+    {
+     "t": "Types and values",
+     "u": "https://developer.hashicorp.com/terraform/language/expressions/types"
+    },
+    {
+     "t": "Style guide",
+     "u": "https://developer.hashicorp.com/terraform/language/style"
+    },
+    {
+     "t": "terraform fmt",
+     "u": "https://developer.hashicorp.com/terraform/cli/commands/fmt"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "Built-in terraform provider",
+   "verified": "2026-12-18",
+   "code": "Executed: the first configuration was formatted, validated, planned and applied with Terraform 1.17.3.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s2-01",
+   "stage": 2,
+   "t": "Providers and resources across three clouds",
+   "status": "published",
+   "min": 20,
+   "obj": [
+    "Configure AWS, AzureRM and Google providers without credentials in code",
+    "Write resource blocks and reference attributes",
+    "Explain why equivalent resources differ between clouds"
+   ],
+   "pre": [
+    "s1-06",
+    "s1-07"
+   ],
+   "src": [
+    {
+     "t": "Providers",
+     "u": "https://developer.hashicorp.com/terraform/language/providers"
+    },
+    {
+     "t": "Resources",
+     "u": "https://developer.hashicorp.com/terraform/language/resources"
+    },
+    {
+     "t": "AWS provider",
+     "u": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs"
+    },
+    {
+     "t": "AzureRM provider",
+     "u": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs"
+    },
+    {
+     "t": "Google provider",
+     "u": "https://registry.terraform.io/providers/hashicorp/google/latest/docs"
+    },
+    {
+     "t": "Microsoft Learn: Terraform on Azure",
+     "u": "https://learn.microsoft.com/en-us/azure/developer/terraform/overview"
+    },
+    {
+     "t": "Google Cloud: Terraform on Google Cloud",
+     "u": "https://cloud.google.com/docs/terraform"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "aws 6.75.0, azurerm 5.16.0, google 8.12.0",
+   "verified": "2026-12-18",
+   "code": "Validated: all three configurations pass terraform fmt -check and terraform validate (Terraform 1.17.3). Not applied against real cloud accounts.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s2-02",
+   "stage": 2,
+   "t": "Variables, outputs and locals: the configuration contract",
+   "status": "published",
+   "min": 15,
+   "obj": [
+    "Design typed, validated inputs",
+    "Explain value precedence",
+    "Explain exactly what sensitive does and does not protect"
+   ],
+   "pre": [
+    "s2-01"
+   ],
+   "src": [
+    {
+     "t": "Input variables",
+     "u": "https://developer.hashicorp.com/terraform/language/values/variables"
+    },
+    {
+     "t": "Output values",
+     "u": "https://developer.hashicorp.com/terraform/language/values/outputs"
+    },
+    {
+     "t": "Local values",
+     "u": "https://developer.hashicorp.com/terraform/language/values/locals"
+    },
+    {
+     "t": "Sensitive data in state",
+     "u": "https://developer.hashicorp.com/terraform/language/state/sensitive-data"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "Built-in terraform provider",
+   "verified": "2026-12-18",
+   "code": "Executed: validation error and sensitive-value behaviour captured from Terraform 1.17.3 runs.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s2-03",
+   "stage": 2,
+   "t": "Dependencies and the dependency graph",
+   "status": "published",
+   "min": 15,
+   "obj": [
+    "Explain implicit and explicit dependencies",
+    "Predict creation order and parallelism from a configuration",
+    "Know when depends_on is justified"
+   ],
+   "pre": [
+    "s2-01"
+   ],
+   "src": [
+    {
+     "t": "Resource graph internals",
+     "u": "https://developer.hashicorp.com/terraform/internals/graph"
+    },
+    {
+     "t": "depends_on",
+     "u": "https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on"
+    },
+    {
+     "t": "terraform graph",
+     "u": "https://developer.hashicorp.com/terraform/cli/commands/graph"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "hashicorp/aws 6.75.0",
+   "verified": "2026-12-18",
+   "code": "Validated with AWS provider 6.75.0; graph edges captured from terraform graph. Not applied.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s3-01",
+   "stage": 3,
+   "t": "Why state exists and what is inside it",
+   "status": "published",
+   "min": 20,
+   "obj": [
+    "Explain the four purposes of state",
+    "Read a real state file: lineage, serial, resources, instances",
+    "Explain why secrets end up in state and plan files"
+   ],
+   "pre": [
+    "s1-06",
+    "s2-02"
+   ],
+   "src": [
+    {
+     "t": "Purpose of Terraform state",
+     "u": "https://developer.hashicorp.com/terraform/language/state/purpose"
+    },
+    {
+     "t": "State",
+     "u": "https://developer.hashicorp.com/terraform/language/state"
+    },
+    {
+     "t": "Sensitive data in state",
+     "u": "https://developer.hashicorp.com/terraform/language/state/sensitive-data"
+    },
+    {
+     "t": "terraform state list",
+     "u": "https://developer.hashicorp.com/terraform/cli/commands/state/list"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "Built-in terraform provider",
+   "verified": "2026-12-18",
+   "code": "Executed: the state excerpts are real files written by Terraform 1.17.3.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s3-02",
+   "stage": 3,
+   "t": "Remote state, backends and locking",
+   "status": "published",
+   "min": 20,
+   "obj": [
+    "Configure S3, Azure Blob and GCS backends",
+    "Explain how each backend locks and encrypts state",
+    "Apply least-privilege access to state"
+   ],
+   "pre": [
+    "s3-01"
+   ],
+   "src": [
+    {
+     "t": "Backends",
+     "u": "https://developer.hashicorp.com/terraform/language/backend"
+    },
+    {
+     "t": "S3 backend",
+     "u": "https://developer.hashicorp.com/terraform/language/backend/s3"
+    },
+    {
+     "t": "azurerm backend",
+     "u": "https://developer.hashicorp.com/terraform/language/backend/azurerm"
+    },
+    {
+     "t": "gcs backend",
+     "u": "https://developer.hashicorp.com/terraform/language/backend/gcs"
+    },
+    {
+     "t": "State locking",
+     "u": "https://developer.hashicorp.com/terraform/language/state/locking"
+    },
+    {
+     "t": "Sensitive data in state",
+     "u": "https://developer.hashicorp.com/terraform/language/state/sensitive-data"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "Backends are built into Terraform 1.17.3",
+   "verified": "2026-12-18",
+   "code": "Validated: the three backend blocks pass terraform validate (init -backend=false) on Terraform 1.17.3. Not connected to real storage.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s13-01",
+   "stage": 13,
+   "t": "Where Terraform ends: the right tool for each layer",
+   "status": "published",
+   "min": 15,
+   "obj": [
+    "Name the layers Terraform should not own",
+    "Pick the specialist tool for each layer",
+    "Draw an integration architecture with clear hand-offs"
+   ],
+   "pre": [
+    "s1-04",
+    "s1-05"
+   ],
+   "src": [
+    {
+     "t": "Packer documentation",
+     "u": "https://developer.hashicorp.com/packer/docs"
+    },
+    {
+     "t": "cloud-init documentation",
+     "u": "https://cloudinit.readthedocs.io/en/latest/"
+    },
+    {
+     "t": "Ansible documentation",
+     "u": "https://docs.ansible.com/"
+    },
+    {
+     "t": "Helm docs",
+     "u": "https://helm.sh/docs/"
+    },
+    {
+     "t": "Argo CD",
+     "u": "https://argo-cd.readthedocs.io/en/stable/"
+    },
+    {
+     "t": "Flux",
+     "u": "https://fluxcd.io/flux/"
+    },
+    {
+     "t": "What's Crossplane?",
+     "u": "https://docs.crossplane.io/latest/whats-crossplane/"
+    },
+    {
+     "t": "Provisioners are a last resort",
+     "u": "https://developer.hashicorp.com/terraform/language/resources/provisioners/syntax"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "Not applicable (no provider code)",
+   "verified": "2026-12-18",
+   "code": "No runnable code in this lesson.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s2-04",
+   "stage": 2,
+   "t": "Data sources: reading what you do not manage",
+   "status": "published",
+   "min": 15,
+   "obj": [
+    "Explain how and when data sources are read",
+    "Use data sources to consume shared infrastructure",
+    "Recognise reads deferred to apply and why they hurt review"
+   ],
+   "pre": [
+    "s2-01",
+    "s2-03"
+   ],
+   "src": [
+    {
+     "t": "Data sources",
+     "u": "https://developer.hashicorp.com/terraform/language/data-sources"
+    },
+    {
+     "t": "aws_iam_policy_document",
+     "u": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document"
+    },
+    {
+     "t": "local_file data source",
+     "u": "https://registry.terraform.io/providers/hashicorp/local/latest/docs/data-sources/file"
+    },
+    {
+     "t": "azurerm_client_config",
+     "u": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/client_config"
+    },
+    {
+     "t": "google_client_config",
+     "u": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/data-sources/client_config"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "aws 6.75.0, local 2.9.1",
+   "verified": "2026-12-18",
+   "code": "Executed plan: Terraform 1.17.3, local 2.9.1, AWS 6.75.0 with mock credentials (aws_iam_policy_document makes no API call). Nothing was created in AWS.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s2-05",
+   "stage": 2,
+   "t": "Expressions, functions and collections",
+   "status": "published",
+   "min": 20,
+   "obj": [
+    "Use conditionals, for expressions and splats",
+    "Choose the right collection type",
+    "Test expressions in terraform console"
+   ],
+   "pre": [
+    "s2-02"
+   ],
+   "src": [
+    {
+     "t": "Expressions",
+     "u": "https://developer.hashicorp.com/terraform/language/expressions"
+    },
+    {
+     "t": "Types and values",
+     "u": "https://developer.hashicorp.com/terraform/language/expressions/types"
+    },
+    {
+     "t": "for expressions",
+     "u": "https://developer.hashicorp.com/terraform/language/expressions/for"
+    },
+    {
+     "t": "Built-in functions",
+     "u": "https://developer.hashicorp.com/terraform/language/functions"
+    },
+    {
+     "t": "terraform console",
+     "u": "https://developer.hashicorp.com/terraform/cli/commands/console"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "No provider needed",
+   "verified": "2026-12-18",
+   "code": "Executed: every result in the table was printed by terraform console on Terraform 1.17.3.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s2-06",
+   "stage": 2,
+   "t": "count vs for_each and resource addressing",
+   "status": "published",
+   "min": 20,
+   "obj": [
+    "Read and write resource addresses",
+    "Predict what count and for_each do when inputs change",
+    "Migrate count to for_each with moved blocks"
+   ],
+   "pre": [
+    "s2-05"
+   ],
+   "src": [
+    {
+     "t": "count",
+     "u": "https://developer.hashicorp.com/terraform/language/meta-arguments/count"
+    },
+    {
+     "t": "for_each",
+     "u": "https://developer.hashicorp.com/terraform/language/meta-arguments/for_each"
+    },
+    {
+     "t": "Resource addressing",
+     "u": "https://developer.hashicorp.com/terraform/cli/state/resource-addressing"
+    },
+    {
+     "t": "Refactoring with moved blocks",
+     "u": "https://developer.hashicorp.com/terraform/language/modules/develop/refactoring"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "Built-in terraform provider",
+   "verified": "2026-12-18",
+   "code": "Executed with terraform_data on Terraform 1.17.3: shift, for_each removal, moved migration and the unknown-count error are real output.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s2-07",
+   "stage": 2,
+   "t": "Dynamic blocks",
+   "status": "published",
+   "min": 12,
+   "obj": [
+    "Generate nested blocks from input",
+    "Know when a standalone resource is the better design",
+    "Avoid unreadable generic modules"
+   ],
+   "pre": [
+    "s2-06"
+   ],
+   "src": [
+    {
+     "t": "Dynamic blocks",
+     "u": "https://developer.hashicorp.com/terraform/language/expressions/dynamic-blocks"
+    },
+    {
+     "t": "aws_security_group",
+     "u": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group"
+    },
+    {
+     "t": "aws_vpc_security_group_ingress_rule",
+     "u": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc_security_group_ingress_rule"
+    },
+    {
+     "t": "azurerm_network_security_group",
+     "u": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_security_group"
+    },
+    {
+     "t": "google_compute_firewall",
+     "u": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_firewall"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "hashicorp/aws 6.75.0",
+   "verified": "2026-12-18",
+   "code": "Validated, and planned with AWS 6.75.0 using mock credentials (no API call, nothing created).",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s2-08",
+   "stage": 2,
+   "t": "Meta-arguments and the resource lifecycle",
+   "status": "published",
+   "min": 18,
+   "obj": [
+    "Use create_before_destroy, prevent_destroy, ignore_changes and replace_triggered_by",
+    "Know the limits of each",
+    "Combine them with cloud-side protection"
+   ],
+   "pre": [
+    "s2-06"
+   ],
+   "src": [
+    {
+     "t": "The lifecycle meta-argument",
+     "u": "https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle"
+    },
+    {
+     "t": "depends_on",
+     "u": "https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on"
+    },
+    {
+     "t": "Custom conditions",
+     "u": "https://developer.hashicorp.com/terraform/language/expressions/custom-conditions"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "Built-in terraform provider",
+   "verified": "2026-12-18",
+   "code": "Executed with terraform_data on Terraform 1.17.3: every plan and error shown is real output.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s2-09",
+   "stage": 2,
+   "t": "Provisioners and their limitations",
+   "status": "published",
+   "min": 10,
+   "obj": [
+    "Explain why provisioners are a last resort",
+    "Recognise tainted resources",
+    "Choose cloud-init, images or configuration management instead"
+   ],
+   "pre": [
+    "s2-08"
+   ],
+   "src": [
+    {
+     "t": "Provisioners",
+     "u": "https://developer.hashicorp.com/terraform/language/resources/provisioners/syntax"
+    },
+    {
+     "t": "local-exec",
+     "u": "https://developer.hashicorp.com/terraform/language/resources/provisioners/local-exec"
+    },
+    {
+     "t": "cloud-init documentation",
+     "u": "https://cloudinit.readthedocs.io/en/latest/"
+    },
+    {
+     "t": "Packer documentation",
+     "u": "https://developer.hashicorp.com/packer/docs"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "Built-in terraform provider",
+   "verified": "2026-12-18",
+   "code": "Executed: the failing local-exec and tainted plan are real output from Terraform 1.17.3.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s3-03",
+   "stage": 3,
+   "t": "Drift and refresh behaviour",
+   "status": "published",
+   "min": 15,
+   "obj": [
+    "Explain how refresh detects drift",
+    "Choose between plan, refresh-only and refresh=false",
+    "Build a scheduled drift check"
+   ],
+   "pre": [
+    "s3-01",
+    "s1-06"
+   ],
+   "src": [
+    {
+     "t": "terraform plan (planning modes)",
+     "u": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+    },
+    {
+     "t": "terraform apply",
+     "u": "https://developer.hashicorp.com/terraform/cli/commands/apply"
+    },
+    {
+     "t": "terraform refresh (deprecated)",
+     "u": "https://developer.hashicorp.com/terraform/cli/commands/refresh"
+    },
+    {
+     "t": "Detect drift (tutorial)",
+     "u": "https://developer.hashicorp.com/terraform/tutorials/state/resource-drift"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "hashicorp/local 2.9.1",
+   "verified": "2026-12-18",
+   "code": "Executed with the local provider 2.9.1 on Terraform 1.17.3, including -detailed-exitcode.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s3-04",
+   "stage": 3,
+   "t": "Importing existing infrastructure",
+   "status": "published",
+   "min": 18,
+   "obj": [
+    "Adopt existing objects with import blocks",
+    "Generate and clean configuration",
+    "Reach a no-change import plan"
+   ],
+   "pre": [
+    "s3-03"
+   ],
+   "src": [
+    {
+     "t": "Import",
+     "u": "https://developer.hashicorp.com/terraform/language/import"
+    },
+    {
+     "t": "Generating configuration",
+     "u": "https://developer.hashicorp.com/terraform/language/import/generating-configuration"
+    },
+    {
+     "t": "random_integer (import format)",
+     "u": "https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/integer"
+    },
+    {
+     "t": "Terraform 1.16 release blog",
+     "u": "https://www.hashicorp.com/en/blog/terraform-116-completes-actions-lifecycles-and-brings-imports-into-child-modules"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "hashicorp/random 3.9.1",
+   "verified": "2026-12-18",
+   "code": "Executed: import with config generation using random 3.9.1 on Terraform 1.17.3.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s3-05",
+   "stage": 3,
+   "t": "State refactoring: moved, removed and migration",
+   "status": "published",
+   "min": 18,
+   "obj": [
+    "Rename and restructure without recreating objects",
+    "Hand objects between states",
+    "Migrate backends safely"
+   ],
+   "pre": [
+    "s3-02",
+    "s2-06"
+   ],
+   "src": [
+    {
+     "t": "Refactoring with moved blocks",
+     "u": "https://developer.hashicorp.com/terraform/language/modules/develop/refactoring"
+    },
+    {
+     "t": "Removing resources",
+     "u": "https://developer.hashicorp.com/terraform/language/resources/syntax#removing-resources"
+    },
+    {
+     "t": "terraform state mv",
+     "u": "https://developer.hashicorp.com/terraform/cli/commands/state/mv"
+    },
+    {
+     "t": "Backend initialization",
+     "u": "https://developer.hashicorp.com/terraform/cli/commands/init#backend-initialization"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "hashicorp/random 3.9.1",
+   "verified": "2026-12-18",
+   "code": "Executed: moved and removed plans are real output from Terraform 1.17.3 (terraform_data, random 3.9.1).",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "s3-06",
+   "stage": 3,
+   "t": "State security, recovery and disaster recovery",
+   "status": "published",
+   "min": 18,
+   "obj": [
+    "Protect state like a secret store",
+    "Use lineage, serial and versioning to recover",
+    "Design state storage that survives an account loss"
+   ],
+   "pre": [
+    "s3-02",
+    "s3-05"
+   ],
+   "src": [
+    {
+     "t": "Sensitive data in state",
+     "u": "https://developer.hashicorp.com/terraform/language/state/sensitive-data"
+    },
+    {
+     "t": "terraform state push",
+     "u": "https://developer.hashicorp.com/terraform/cli/commands/state/push"
+    },
+    {
+     "t": "terraform force-unlock",
+     "u": "https://developer.hashicorp.com/terraform/cli/commands/force-unlock"
+    },
+    {
+     "t": "S3 backend",
+     "u": "https://developer.hashicorp.com/terraform/language/backend/s3"
+    },
+    {
+     "t": "azurerm backend",
+     "u": "https://developer.hashicorp.com/terraform/language/backend/azurerm"
+    },
+    {
+     "t": "gcs backend",
+     "u": "https://developer.hashicorp.com/terraform/language/backend/gcs"
+    }
+   ],
+   "tf": "1.17.3",
+   "prov": "Backends built into Terraform 1.17.3",
+   "verified": "2026-12-18",
+   "code": "Executed: lineage and serial errors, backup and restore are real output from Terraform 1.17.3 (local backend). Cloud storage controls reviewed against docs, not applied.",
+   "review": "Technical review by the course author against the linked sources",
+   "covers": []
+  },
+  {
+   "id": "p0-01",
+   "stage": 0,
+   "t": "Networking for infrastructure engineers",
+   "status": "planned",
+   "covers": [
+    "IP addressing and CIDR",
+    "DNS",
+    "Routing",
+    "Firewalls",
+    "HTTP, HTTPS and TLS"
+   ],
+   "builds": [
+    "s0-01"
+   ]
+  },
+  {
+   "id": "p0-02",
+   "stage": 0,
+   "t": "Identity and access fundamentals",
+   "status": "planned",
+   "covers": [
+    "Users, roles, service identities",
+    "Policies and least privilege"
+   ],
+   "builds": [
+    "s0-01"
+   ]
+  },
+  {
+   "id": "p4-01",
+   "stage": 4,
+   "t": "Modules: root, child and interfaces",
+   "status": "planned",
+   "covers": [
+    "Root vs child",
+    "Inputs and outputs as contracts"
+   ],
+   "builds": [
+    "s2-02"
+   ]
+  },
+  {
+   "id": "p4-02",
+   "stage": 4,
+   "t": "Module composition and dependencies",
+   "status": "planned",
+   "covers": [
+    "Flat composition",
+    "Dependency inversion"
+   ],
+   "builds": []
+  },
+  {
+   "id": "p4-03",
+   "stage": 4,
+   "t": "Module versioning and registries",
+   "status": "planned",
+   "covers": [
+    "Public registry",
+    "Private registries",
+    "Pinning"
+   ],
+   "builds": []
+  },
+  {
+   "id": "p4-04",
+   "stage": 4,
+   "t": "Provider aliases and multi-provider architecture",
+   "status": "planned",
+   "covers": [
+    "Aliases",
+    "configuration_aliases",
+    "Multi-region"
+   ],
+   "builds": []
+  },
+  {
+   "id": "p4-05",
+   "stage": 4,
+   "t": "Module testing and enterprise module repositories",
+   "status": "planned",
+   "covers": [
+    "terraform test for modules",
+    "Repo layouts"
+   ],
+   "builds": []
+  },
+  {
+   "id": "p5-01",
+   "stage": 5,
+   "t": "Azure track: AzureRM and AzAPI, authentication and remote state",
+   "status": "planned",
+   "covers": [
+    "AzureRM",
+    "AzAPI",
+    "Workload identity federation",
+    "Azure Storage state"
+   ],
+   "builds": [
+    "s3-02"
+   ]
+  },
+  {
+   "id": "p5-02",
+   "stage": 5,
+   "t": "Azure track: networking, VMs, storage, Key Vault, private endpoints",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p5-03",
+   "stage": 5,
+   "t": "Azure track: AKS, Azure Policy and landing zones",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p5-04",
+   "stage": 5,
+   "t": "AWS track: provider, IAM roles and S3 state",
+   "status": "planned",
+   "covers": [
+    "Role-based auth",
+    "S3 state and locking"
+   ],
+   "builds": [
+    "s3-02"
+   ]
+  },
+  {
+   "id": "p5-05",
+   "stage": 5,
+   "t": "AWS track: VPC, EC2, S3, KMS and RDS",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p5-06",
+   "stage": 5,
+   "t": "AWS track: EKS, Organizations and multi-account",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p5-07",
+   "stage": 5,
+   "t": "GCP track: providers, service accounts and Workload Identity Federation",
+   "status": "planned",
+   "covers": [
+    "google",
+    "google-beta",
+    "GCS state"
+   ],
+   "builds": [
+    "s3-02"
+   ]
+  },
+  {
+   "id": "p5-08",
+   "stage": 5,
+   "t": "GCP track: projects, folders, networking, Compute, Storage and KMS",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p5-09",
+   "stage": 5,
+   "t": "GCP track: GKE, Cloud SQL, Shared VPC and organization policies",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p6-01",
+   "stage": 6,
+   "t": "Environment, account, subscription and project separation",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p6-02",
+   "stage": 6,
+   "t": "State boundaries and lifecycle boundaries",
+   "status": "planned",
+   "covers": [],
+   "builds": [
+    "s3-02"
+   ]
+  },
+  {
+   "id": "p6-03",
+   "stage": 6,
+   "t": "Hub-and-spoke, shared networks and private infrastructure",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p6-04",
+   "stage": 6,
+   "t": "Landing zones and reusable platform modules",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p6-05",
+   "stage": 6,
+   "t": "Multi-region and multi-cloud architecture",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p7-01",
+   "stage": 7,
+   "t": "Workload identities and federated authentication",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p7-02",
+   "stage": 7,
+   "t": "Secrets, ephemeral values and write-only arguments",
+   "status": "planned",
+   "covers": [
+    "ephemeral",
+    "_wo arguments"
+   ],
+   "builds": [
+    "s2-02",
+    "s3-01"
+   ]
+  },
+  {
+   "id": "p7-03",
+   "stage": 7,
+   "t": "State and backend security",
+   "status": "planned",
+   "covers": [],
+   "builds": [
+    "s3-02"
+   ]
+  },
+  {
+   "id": "p7-04",
+   "stage": 7,
+   "t": "Policy as Code: Sentinel and OPA",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p7-05",
+   "stage": 7,
+   "t": "Supply chain: provider and module trust, scanning",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p8-01",
+   "stage": 8,
+   "t": "Separation of duties and protected execution plans",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p8-02",
+   "stage": 8,
+   "t": "Preventing accidental production destruction",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p8-03",
+   "stage": 8,
+   "t": "Audit, incident response and recovery in regulated environments",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p9-01",
+   "stage": 9,
+   "t": "fmt, validate, variable validation, pre/postconditions and check blocks",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p9-02",
+   "stage": 9,
+   "t": "terraform test and mock providers",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p9-03",
+   "stage": 9,
+   "t": "TFLint, Checkov, Trivy and terraform-docs: what each proves",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p10-01",
+   "stage": 10,
+   "t": "The pull-request workflow and plan review",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p10-02",
+   "stage": 10,
+   "t": "Pipelines: GitHub Actions, Azure DevOps, GitLab CI and Jenkins",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p10-03",
+   "stage": 10,
+   "t": "HCP Terraform and Terraform Enterprise workflows",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p11-01",
+   "stage": 11,
+   "t": "Operating models for many teams",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p11-02",
+   "stage": 11,
+   "t": "State and module governance at scale",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p11-03",
+   "stage": 11,
+   "t": "Self-service infrastructure and cost control",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p12-01",
+   "stage": 12,
+   "t": "LLMs, assistants and MCP for infrastructure engineers",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p12-02",
+   "stage": 12,
+   "t": "Terraform MCP Server and documentation retrieval",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p12-03",
+   "stage": 12,
+   "t": "AI review agents with human approval",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p12-04",
+   "stage": 12,
+   "t": "AI limitations: hallucinated arguments, unsafe changes, prompt injection",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p13-01",
+   "stage": 13,
+   "t": "Integration architectures: Packer, Ansible, Helm and GitOps with Terraform",
+   "status": "planned",
+   "covers": [],
+   "builds": [
+    "s13-01"
+   ]
+  },
+  {
+   "id": "p14-01",
+   "stage": 14,
+   "t": "Provider development with the Plugin Framework",
+   "status": "planned",
+   "covers": [],
+   "builds": [
+    "s1-05"
+   ]
+  },
+  {
+   "id": "p14-02",
+   "stage": 14,
+   "t": "Performance, large refactors and advanced troubleshooting",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p15-01",
+   "stage": 15,
+   "t": "Capstones 1-3: network, modules, three environments",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p15-02",
+   "stage": 15,
+   "t": "Capstones 4-6: AKS, EKS and GKE platforms",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  },
+  {
+   "id": "p15-03",
+   "stage": 15,
+   "t": "Capstones 7-10: landing zone, CI/CD platform, regulated operating model, AI workflow",
+   "status": "planned",
+   "covers": [],
+   "builds": []
+  }
+ ]
+}
