@@ -1,12 +1,12 @@
-"""Bundle docs/content/ (curriculum, assessments, glossary, lessons/*.md) into docs/content.js.
+"""Bundle content/ (curriculum, assessments, glossary, lessons/*.md) into content.js.
 
 The page loads content.js with a <script> tag, so it does not depend on fetch() working in every viewer.
-Run after editing anything under docs/content/:  python3 tools/build_content.py
+Run after editing anything under content/:  python3 tools/build_content.py
 """
 import json
 import pathlib
 
-site = pathlib.Path(__file__).resolve().parent.parent / "docs"
+site = pathlib.Path(__file__).resolve().parent.parent  # the site is the repository root
 c = site / "content"
 data = {
     "curriculum": json.loads((c / "curriculum.json").read_text(encoding="utf-8")),

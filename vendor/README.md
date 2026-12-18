@@ -19,4 +19,4 @@ One low-severity advisory remains: mermaid's bundled KaTeX (GHSA-238p-pmpm-9mq7)
 
 1. `npm pack <package>@<version>` and check the tarball's sha512 against `npm view <package>@<version> dist.integrity`.
 2. Extract the tarball into an empty folder, copy the same file over the old one, and update this table.
-3. Open every lesson locally (`python3 -m http.server -d docs`) and check that the browser console shows no errors or CSP violations.
+3. Open every lesson locally (`python3 -m http.server` in the repository root) and check that the browser console shows no errors or CSP violations.
